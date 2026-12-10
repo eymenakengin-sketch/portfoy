@@ -1,0 +1,296 @@
+/* ==========================================================================
+   RENKLER: düz koyu zemin ve tek vurgu rengi (mat kırmızı). Gradyan ve gölge yok.
+   ========================================================================== */
+:root {
+  --zemin: #111314;
+  --yazi: #e6e6e6;
+  --soluk: #9a9fa5;
+  --cizgi: #2a2d30;
+  --vurgu: #c0392b;
+  --vurgu-yazi: #e0584c;
+  --bs-body-bg: var(--zemin);
+  --bs-body-color: var(--yazi);
+}
+
+body {
+  background-color: var(--zemin);
+  color: var(--yazi);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--yazi);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--vurgu-yazi);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--vurgu-yazi);
+  outline-offset: 3px;
+}
+
+/* Klavye kullananlar için "İçeriğe geç" bağlantısı: sadece odaklanınca görünür */
+.atla {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--zemin);
+  color: var(--yazi);
+  padding: 8px 12px;
+  border: 1px solid var(--vurgu);
+}
+
+.atla:focus {
+  left: 8px;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   SOL SÜTUN
+   Telefonda normal blok; 992px ve üstünde ekran boyunca sabit durur.
+   ========================================================================== */
+.sol {
+  padding-top: 56px;
+  padding-bottom: 24px;
+}
+
+.sol-ic {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.sol h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.alt-baslik {
+  color: var(--soluk);
+  max-width: 24rem;
+  margin-bottom: 32px;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.menu a {
+  color: var(--soluk);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 0 4px 0;
+  border-left: 2px solid transparent;
+}
+
+.menu a:hover,
+.menu a.aktif {
+  color: var(--vurgu-yazi);
+}
+
+.sol-linkler {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.sol-linkler a {
+  color: var(--soluk);
+}
+
+.sol-linkler a:hover {
+  color: var(--vurgu-yazi);
+}
+
+@media (min-width: 992px) {
+  .sol {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-top: 96px;
+    padding-bottom: 64px;
+  }
+
+  .sol-ic {
+    height: 100%;
+  }
+
+  /* Masaüstünde menü alt alta, aktif öğenin soluna kısa çizgi gelir */
+  .menu {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .menu a {
+    padding-left: 14px;
+  }
+
+  .menu a.aktif {
+    border-left-color: var(--vurgu);
+  }
+}
+
+/* ==========================================================================
+   SAĞ SÜTUN
+   ========================================================================== */
+.sag {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+@media (min-width: 992px) {
+  .sag {
+    padding-top: 96px;
+    padding-left: 48px;
+  }
+}
+
+.bolum {
+  margin-bottom: 72px;
+  scroll-margin-top: 24px;
+}
+
+.etiket {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soluk);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.bolum p {
+  color: #c9cdd1;
+}
+
+.yolculuk {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  border-top: 1px solid var(--cizgi);
+}
+
+.yolculuk li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.yolculuk .donem {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--vurgu-yazi);
+  margin-bottom: 4px;
+}
+
+.yolculuk p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.bolum .yolculuk-kapanis {
+  margin: 18px 0 0;
+  color: var(--yazi);
+  font-weight: 600;
+}
+
+/* PROJELER: görsel solda, yazı sağda; telefonda alt alta */
+.proje {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--cizgi);
+}
+
+.proje:last-child {
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.proje-yazi {
+  grid-template-columns: 1fr;
+}
+
+.proje img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--cizgi);
+  background-color: #fff;
+}
+
+.proje h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.proje h3 a:hover {
+  color: var(--vurgu-yazi);
+  text-decoration: underline;
+}
+
+.proje p {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.proje .not {
+  color: var(--soluk);
+  font-size: 0.85rem;
+  border-left: 2px solid var(--vurgu);
+  padding-left: 10px;
+}
+
+.proje .teknoloji {
+  color: var(--soluk);
+  font-size: 0.85rem;
+}
+
+.linkler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.linkler a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--cizgi);
+}
+
+.linkler a:hover {
+  text-decoration-color: var(--vurgu-yazi);
+}
+
+.alt {
+  color: var(--soluk);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 575px) {
+  .proje {
+    grid-template-columns: 1fr;
+  }
+
+  .proje img {
+    max-width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

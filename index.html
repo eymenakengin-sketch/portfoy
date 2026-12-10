@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eymen Akengin</title>
+  <meta name="description" content="Eymen Akengin: HTML, CSS ve JavaScript öğreniyor, küçük web siteleri yapıyor.">
+  <!-- Bootstrap: sayfa ızgarası (container, row, col) ve temel stiller için -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <div class="container">
+    <div class="row">
+
+      <!-- SOL SÜTUN: masaüstünde sabit, telefonda en üstte normal blok -->
+      <header class="col-lg-5 sol">
+        <div class="sol-ic">
+          <div>
+            <h1>Eymen Akengin</h1>
+            <p class="alt-baslik">Web geliştirmeyi öğreniyorum. HTML, CSS ve JavaScript ile küçük web siteleri yapıyorum.</p>
+
+            <nav class="menu" aria-label="Bölümler">
+              <a href="#hakkimda">Hakkımda</a>
+              <a href="#projeler">Projeler</a>
+              <a href="#iletisim">İletişim</a>
+            </nav>
+          </div>
+
+          <ul class="sol-linkler">
+            <li><a href="https://github.com/eymenakengin-sketch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:eymenakengin@gmail.com">E-posta</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- SAĞ SÜTUN: kaydırılan içerik -->
+      <main id="icerik" class="col-lg-7 sag">
+
+        <section id="hakkimda" class="bolum">
+          <h2 class="etiket">Hakkımda</h2>
+          <p>
+            Yazılım yolculuğum, 7. sınıfın sonuna doğru internette karşılaştığım <strong>TryHackMe</strong>
+            isimli bir siteyle başladı. Siteyi gördüğümde aklımdan tek bir soru geçti:
+            <strong>“Ben de böyle bir şey yapabilir miyim?”</strong>
+          </p>
+          <p>
+            İlk başlarda birçok şeyi bilmiyordum; ancak denedikçe, araştırdıkça ve hata yaptıkça öğrendim.
+            Yapay zekâyı da hazır kod yazdırmak yerine, takıldığım yerleri sorup mantığını kavradığım bir
+            öğretmen gibi kullanıyorum.
+          </p>
+
+          <ul class="yolculuk">
+            <li>
+              <span class="donem">7. Sınıfın Sonu · İlk Adım</span>
+              <p>
+                HTML ve CSS ile ilk sayfalarımı oluşturarak web dünyasına girdim; zamanla Bootstrap ile mobil
+                uyumlu arayüzler tasarlamaya, VS Code, GitHub ve Linux ekosistemini kurcalamaya başladım.
+              </p>
+            </li>
+            <li>
+              <span class="donem">9. Sınıf · Bilişim Teknolojileri</span>
+              <p>
+                Bu merakı daha sistemli ilerletmek ve teknik alanda kendimi geliştirebilmek için lisede
+                Bilişim Teknolojileri alanına geçtim.
+              </p>
+            </li>
+            <li>
+              <span class="donem">Ekim 2026 · İlk Tamamlanan Projeler</span>
+              <p>
+                Öğrendiklerimi gerçek işlere döktüğüm dönem oldu. HTML ve CSS (Flexbox navigasyon, hover
+                efektleri ve çoklu kart düzeni) ile Şırnak Haber web sitesini tamamladım; eş zamanlı olarak
+                NFC kart ve etiketleri programlayarak dijital kartvizit çözümleri ürettim.
+              </p>
+            </li>
+            <li>
+              <span class="donem">Kasım – Aralık 2026 · JavaScript &amp; İnteraktif Çalışmalar</span>
+              <p>
+                Ana odağımı JavaScript temellerine (değişkenler, koşullar, fonksiyonlar, DOM manipülasyonu)
+                çevirdim. Kullanıcı bakiyesi ve VIP durumunu DOM üzerinden kontrol eden interaktif ödeme
+                simülasyonu gibi pratiklerle statik sayfalardan dinamik yapılara geçmeye başladım.
+              </p>
+            </li>
+            <li>
+              <span class="donem">Şu An ve İlerisi · Hedefler</span>
+              <p>
+                Hâlâ öğrenme ve kendimi geliştirme sürecindeyim; benim için yazılım sürekli denemek, hata
+                yapmak ve daha iyisini ortaya çıkarmak demek. Şu an ana hedefim JavaScript temelini
+                sağlamlaştırmak ve derslerimi yüksek tutmak. Uzun vadede full-stack web geliştirici olup
+                kendi yazılım işimi kurmayı; ardından backend, API, veritabanı, Python ve donanım/araç/drone
+                yazılımlarına açılmayı hedefliyorum.
+              </p>
+            </li>
+          </ul>
+
+          <p class="yolculuk-kapanis">Bu yolculuk burada bitmiyor. Daha yeni başlıyor.</p>
+        </section>
+
+        <section id="projeler" class="bolum">
+          <h2 class="etiket">Projeler</h2>
+
+          <article class="proje">
+            <img src="./proje-pasa.jpg" alt="Paşa Oto Yıkama web sitesi önizlemesi" loading="lazy">
+            <div>
+              <h3><a href="https://pasaotoyikama.netlify.app/" target="_blank" rel="noopener noreferrer">Paşa Oto Yıkama &amp; Otopark</a></h3>
+              <p>
+                Bir oto yıkama ve otopark işletmesi için hazırladığım tek sayfalık web sitesi taslağı:
+                hizmetler, paketler, Google yorumları, WhatsApp ve yol tarifi bağlantıları.
+              </p>
+              <p class="not">Örnek çalışma. İşletmeyle henüz anlaşma yapılmadı.</p>
+              <p class="teknoloji">HTML · CSS · JavaScript</p>
+              <p class="linkler"><a href="https://pasaotoyikama.netlify.app/" target="_blank" rel="noopener noreferrer">Siteyi aç</a></p>
+            </div>
+          </article>
+
+          <article class="proje">
+            <img src="./proje-sirnak.png" alt="Şırnak Haber logosu" loading="lazy">
+            <div>
+              <h3><a href="https://eymenakengin-sketch.github.io/sirnak-haber/" target="_blank" rel="noopener noreferrer">Şırnak Haber</a></h3>
+              <p>
+                HTML, CSS ve biraz JavaScript öğrenirken yaptığım ilk web projelerinden biri:
+                haber kartları, kategoriler, detay sayfası ve JavaScript ile arama.
+              </p>
+              <p class="not">Öğrenme projesi. İçerikler örnektir, gerçek haber değildir.</p>
+              <p class="teknoloji">HTML · CSS · JavaScript</p>
+              <p class="linkler">
+                <a href="https://eymenakengin-sketch.github.io/sirnak-haber/" target="_blank" rel="noopener noreferrer">Siteyi aç</a>
+                <a href="https://github.com/eymenakengin-sketch/sirnak-haber" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="proje">
+            <img src="./proje-teknik.jpg" alt="Teknik Servis telefon tamiri görseli" loading="lazy">
+            <div>
+              <h3><a href="./teknik-servis.html">Teknik Servis (Bootstrap 5)</a></h3>
+              <p>
+                Bootstrap 5 grid sistemi, navbar, kartlar ve form bileşenlerini öğrenirken hazırladığım
+                tek sayfalık teknik servis arayüzü çalışması.
+              </p>
+              <p class="not">Bootstrap öğrenme çalışması. İçerikler örnektir.</p>
+              <p class="teknoloji">HTML · CSS · Bootstrap 5</p>
+              <p class="linkler"><a href="./teknik-servis.html">Çalışmayı aç</a></p>
+            </div>
+          </article>
+        </section>
+
+        <section id="iletisim" class="bolum">
+          <h2 class="etiket">İletişim</h2>
+          <p>Bir proje fikri ya da sorunuz varsa e-posta ile ulaşabilirsiniz.</p>
+          <p class="linkler">
+            <a href="mailto:eymenakengin@gmail.com">eymenakengin@gmail.com</a>
+            <a href="https://github.com/eymenakengin-sketch" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
+        </section>
+
+        <footer class="alt">
+          &copy; <span id="yil">2026</span> Eymen Akengin
+        </footer>
+      </main>
+
+    </div>
+  </div>
+</body>
+</html>
