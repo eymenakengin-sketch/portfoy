@@ -1,168 +1,299 @@
-<!DOCTYPE html>
-<html lang="tr" data-bs-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eymen Akengin</title>
-  <meta name="description" content="Eymen Akengin: HTML, CSS ve JavaScript öğreniyor, küçük web siteleri yapıyor.">
-  <!-- Bootstrap: sayfa ızgarası (container, row, col) ve temel stiller için -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
-</head>
-<body>
-  <a class="atla" href="#icerik">İçeriğe geç</a>
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1015" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230e1015'/%3E%3Crect x='3' y='3' width='18' height='18' fill='none' stroke='%23d6ff3f' stroke-width='2'/%3E%3Cline x1='3' y1='15' x2='21' y2='15' stroke='%23d6ff3f' stroke-width='2'/%3E%3Cline x1='12' y1='3' x2='12' y2='21' stroke='%23d6ff3f' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <title>Eymen Akengin | Web Geliştirme Portföyü</title>
+    <meta
+      name="description"
+      content="Eymen Akengin portföyü. HTML, CSS ve JavaScript öğreniyor, küçük web siteleri ve etkileşimli arayüzler üretiyorum."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#projeler">İçeriğe geç</a>
 
-  <div class="container">
-    <div class="row">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#ust" class="brand-mark" aria-label="Eymen Akengin, sayfa başına dön">
+          <svg class="brand-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="3" y1="15" x2="21" y2="15" stroke="currentColor" stroke-width="1.5" />
+            <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span class="brand-word">EYMEN AKENGİN</span>
+        </a>
 
-      <!-- SOL SÜTUN: masaüstünde sabit, telefonda en üstte normal blok -->
-      <header class="col-lg-5 sol">
-        <div class="sol-ic">
-          <div>
-            <h1>Eymen Akengin</h1>
-            <p class="alt-baslik">Web geliştirmeyi öğreniyorum. HTML, CSS ve JavaScript ile küçük web siteleri yapıyorum.</p>
+        <nav class="site-nav" aria-label="Ana gezinme">
+          <a href="#projeler">Projeler</a>
+          <a href="#yolculuk">Yolculuk</a>
+          <a href="#yetkinlikler">Yetkinlikler</a>
+          <a href="#iletisim" class="nav-cta">İletişim</a>
+        </nav>
 
-            <nav class="menu" aria-label="Bölümler">
-              <a href="#hakkimda">Hakkımda</a>
-              <a href="#projeler">Projeler</a>
-              <a href="#iletisim">İletişim</a>
-            </nav>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          Menü
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="#projeler"><span>01</span> Projeler</a>
+        <a href="#yolculuk"><span>02</span> Yolculuk</a>
+        <a href="#yetkinlikler"><span>03</span> Yetkinlikler</a>
+        <a href="#iletisim"><span>04</span> İletişim</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="ust" class="hero-stage" aria-label="Giriş sahnesi">
+        <div class="hero-pin">
+          <div class="hero-layer layer-grid" data-layer="grid" aria-hidden="true">
+            <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="layer-svg">
+              <defs>
+                <pattern id="draft-grid" width="72" height="72" patternUnits="userSpaceOnUse">
+                  <path d="M 72 0 L 0 0 0 72" fill="none" stroke="rgba(244,246,240,0.06)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="1440" height="900" fill="url(#draft-grid)" />
+              <line x1="0" y1="450" x2="1440" y2="450" stroke="rgba(214,255,63,0.18)" stroke-width="1" stroke-dasharray="6 8" />
+              <line x1="720" y1="0" x2="720" y2="900" stroke="rgba(244,246,240,0.09)" stroke-width="1" />
+            </svg>
           </div>
 
-          <ul class="sol-linkler">
-            <li><a href="https://github.com/eymenakengin-sketch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="mailto:eymenakengin@gmail.com">E-posta</a></li>
-          </ul>
+          <div class="hero-stage-grid">
+            <div class="hero-copy" data-hero-copy>
+              <p class="eyebrow">BİLİŞİM TEKNOLOJİLERİ / WEB GELİŞTİRME</p>
+              <h1 class="hero-title">
+                Deneyerek <span class="serif-word">öğrenen,</span><br />
+                üreterek büyüyen.
+              </h1>
+              <p class="hero-lead">
+                Ben Eymen Akengin. HTML, CSS ve JavaScript ile küçük web siteleri ve etkileşimli arayüzler kuruyorum. Bu yolculuk daha yeni başlıyor.
+              </p>
+              <div class="hero-actions">
+                <a href="#projeler" class="btn-primary">Projeleri gör</a>
+                <a href="https://github.com/eymenakengin-sketch" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub profili</a>
+              </div>
+            </div>
+
+            <div class="hero-showcase" data-hero-showcase aria-label="Kaydırmayla değişen proje görselleri">
+              <div class="showcase-frame">
+                <img src="./proje-pasa.jpg" alt="Paşa Oto Yıkama web sitesi önizlemesi" class="showcase-img" data-slide="0" />
+                <img src="./proje-sirnak.png" alt="Şırnak Haber projesi önizlemesi" class="showcase-img is-wiped is-logo" data-slide="1" />
+                <img src="./proje-teknik.jpg" alt="Teknik Servis telefon tamiri arayüzü" class="showcase-img is-wiped" data-slide="2" />
+                <div class="showcase-badge">
+                  <span class="badge-dot"></span>
+                  <span id="showcase-caption">01 / PAŞA OTO YIKAMA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-layer layer-frame" data-layer="frame" aria-hidden="true">
+            <div class="corner-brackets"></div>
+            <div class="hero-apron"></div>
+          </div>
+
+          <div class="hero-hud" data-hero-hud aria-hidden="true">
+            <div class="hud-tl">
+              <span class="hud-label">KAYDIRMA</span>
+              <span class="hud-val" id="hud-progress">0.00</span>
+            </div>
+            <div class="hud-tr">
+              <span class="hud-label">SAHNE DERİNLİĞİ</span>
+              <span class="hud-val" id="hud-depth">000 mm</span>
+            </div>
+            <div class="hud-bl">EYMEN AKENGİN / GITHUB.COM/EYMENAKENGIN-SKETCH</div>
+            <div class="hud-br">Aşağı kaydır <span class="hud-arrow">↓</span></div>
+          </div>
         </div>
-      </header>
+      </section>
 
-      <!-- SAĞ SÜTUN: kaydırılan içerik -->
-      <main id="icerik" class="col-lg-7 sag">
-
-        <section id="hakkimda" class="bolum">
-          <h2 class="etiket">Hakkımda</h2>
-          <p>
-            Yazılım yolculuğum, 7. sınıfın sonuna doğru internette karşılaştığım <strong>TryHackMe</strong>
-            isimli bir siteyle başladı. Siteyi gördüğümde aklımdan tek bir soru geçti:
-            <strong>“Ben de böyle bir şey yapabilir miyim?”</strong>
-          </p>
-          <p>
-            İlk başlarda birçok şeyi bilmiyordum; ancak denedikçe, araştırdıkça ve hata yaptıkça öğrendim.
-            Yapay zekâyı da hazır kod yazdırmak yerine, takıldığım yerleri sorup mantığını kavradığım bir
-            öğretmen gibi kullanıyorum.
-          </p>
-
-          <ul class="yolculuk">
-            <li>
-              <span class="donem">7. Sınıfın Sonu · İlk Adım</span>
-              <p>
-                HTML ve CSS ile ilk sayfalarımı oluşturarak web dünyasına girdim; zamanla Bootstrap ile mobil
-                uyumlu arayüzler tasarlamaya, VS Code, GitHub ve Linux ekosistemini kurcalamaya başladım.
-              </p>
-            </li>
-            <li>
-              <span class="donem">9. Sınıf · Bilişim Teknolojileri</span>
-              <p>
-                Bu merakı daha sistemli ilerletmek ve teknik alanda kendimi geliştirebilmek için lisede
-                Bilişim Teknolojileri alanına geçtim.
-              </p>
-            </li>
-            <li>
-              <span class="donem">Ekim 2026 · İlk Tamamlanan Projeler</span>
-              <p>
-                Öğrendiklerimi gerçek işlere döktüğüm dönem oldu. HTML ve CSS (Flexbox navigasyon, hover
-                efektleri ve çoklu kart düzeni) ile Şırnak Haber web sitesini tamamladım; eş zamanlı olarak
-                NFC kart ve etiketleri programlayarak dijital kartvizit çözümleri ürettim.
-              </p>
-            </li>
-            <li>
-              <span class="donem">Kasım – Aralık 2026 · JavaScript &amp; İnteraktif Çalışmalar</span>
-              <p>
-                Ana odağımı JavaScript temellerine (değişkenler, koşullar, fonksiyonlar, DOM manipülasyonu)
-                çevirdim. Kullanıcı bakiyesi ve VIP durumunu DOM üzerinden kontrol eden interaktif ödeme
-                simülasyonu gibi pratiklerle statik sayfalardan dinamik yapılara geçmeye başladım.
-              </p>
-            </li>
-            <li>
-              <span class="donem">Şu An ve İlerisi · Hedefler</span>
-              <p>
-                Hâlâ öğrenme ve kendimi geliştirme sürecindeyim; benim için yazılım sürekli denemek, hata
-                yapmak ve daha iyisini ortaya çıkarmak demek. Şu an ana hedefim JavaScript temelini
-                sağlamlaştırmak ve derslerimi yüksek tutmak. Uzun vadede full-stack web geliştirici olup
-                kendi yazılım işimi kurmayı; ardından backend, API, veritabanı, Python ve donanım/araç/drone
-                yazılımlarına açılmayı hedefliyorum.
-              </p>
-            </li>
-          </ul>
-
-          <p class="yolculuk-kapanis">Bu yolculuk burada bitmiyor. Daha yeni başlıyor.</p>
-        </section>
-
-        <section id="projeler" class="bolum">
-          <h2 class="etiket">Projeler</h2>
-
-          <article class="proje">
-            <img src="./proje-pasa.jpg" alt="Paşa Oto Yıkama web sitesi önizlemesi" loading="lazy">
-            <div>
-              <h3><a href="https://pasaotoyikama.netlify.app/" target="_blank" rel="noopener noreferrer">Paşa Oto Yıkama &amp; Otopark</a></h3>
-              <p>
-                Bir oto yıkama ve otopark işletmesi için hazırladığım tek sayfalık web sitesi taslağı:
-                hizmetler, paketler, Google yorumları, WhatsApp ve yol tarifi bağlantıları.
-              </p>
-              <p class="not">Örnek çalışma. İşletmeyle henüz anlaşma yapılmadı.</p>
-              <p class="teknoloji">HTML · CSS · JavaScript</p>
-              <p class="linkler"><a href="https://pasaotoyikama.netlify.app/" target="_blank" rel="noopener noreferrer">Siteyi aç</a></p>
+      <section id="projeler" class="reel-stage" aria-labelledby="projeler-baslik">
+        <div class="reel-pin">
+          <div class="reel-intro">
+            <p class="eyebrow">SEÇİLİ PROJELER</p>
+            <h2 id="projeler-baslik" class="section-title">
+              Üç gerçek çalışma, <span class="serif-word">canlı</span> bağlantılar.
+            </h2>
+            <p class="section-body">
+              Öğrenirken ürettiğim gerçek web siteleri ve arayüz taslakları. Kaydırdıkça kartlar yatay eksende ilerler, ortadaki proje odağa oturur.
+            </p>
+            <div class="reel-counter" aria-hidden="true">
+              <span><strong id="reel-index">01</strong> / 03</span>
+              <span class="reel-bar"><span id="reel-bar-fill"></span></span>
             </div>
-          </article>
+          </div>
 
-          <article class="proje">
-            <img src="./proje-sirnak.png" alt="Şırnak Haber logosu" loading="lazy">
+          <div class="reel-viewport">
+            <ol class="reel-track" id="reel-track"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="yolculuk" class="trajectory-stage" aria-labelledby="yolculuk-baslik">
+        <div class="trajectory-pin">
+          <div class="trajectory-head">
             <div>
-              <h3><a href="https://eymenakengin-sketch.github.io/sirnak-haber/" target="_blank" rel="noopener noreferrer">Şırnak Haber</a></h3>
-              <p>
-                HTML, CSS ve biraz JavaScript öğrenirken yaptığım ilk web projelerinden biri:
-                haber kartları, kategoriler, detay sayfası ve JavaScript ile arama.
-              </p>
-              <p class="not">Öğrenme projesi. İçerikler örnektir, gerçek haber değildir.</p>
-              <p class="teknoloji">HTML · CSS · JavaScript</p>
-              <p class="linkler">
-                <a href="https://eymenakengin-sketch.github.io/sirnak-haber/" target="_blank" rel="noopener noreferrer">Siteyi aç</a>
-                <a href="https://github.com/eymenakengin-sketch/sirnak-haber" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <p class="eyebrow">HAKKIMDA VE YOLCULUK</p>
+              <h2 id="yolculuk-baslik" class="section-title">
+                İlk meraktan bugüne <span class="serif-word">dört</span> durak.
+              </h2>
+            </div>
+            <p class="trajectory-readout" aria-live="off">
+              DURAK <span id="traj-step-num">01 / 04</span>
+            </p>
+          </div>
+
+          <div class="trajectory-canvas">
+            <svg
+              viewBox="0 0 1120 320"
+              class="trajectory-svg"
+              role="img"
+              aria-label="7. sınıftan bugüne web geliştirme yolculuğunu gösteren çizim hattı"
+            >
+              <g class="traj-grid" stroke="rgba(244,246,240,0.08)" stroke-width="1">
+                <line x1="80" y1="260" x2="1040" y2="260" />
+                <line x1="80" y1="60" x2="80" y2="260" />
+                <line x1="400" y1="60" x2="400" y2="260" stroke-dasharray="4 6" />
+                <line x1="720" y1="60" x2="720" y2="260" stroke-dasharray="4 6" />
+                <line x1="1040" y1="60" x2="1040" y2="260" stroke-dasharray="4 6" />
+              </g>
+
+              <g id="traj-ghosts" fill="none" stroke="rgba(244,246,240,0.16)" stroke-width="1.5" stroke-dasharray="4 6">
+                <path d="M 80 220 C 170 220, 220 110, 400 130" />
+                <path d="M 400 130 C 510 142, 590 215, 720 165" />
+                <path d="M 720 165 C 835 120, 910 85, 1040 95" />
+                <path d="M 1040 95 L 1040 220" />
+              </g>
+
+              <g id="traj-legs" fill="none" stroke-width="2.5" stroke-linecap="round">
+                <path data-leg="0" d="M 80 220 C 170 220, 220 110, 400 130" pathLength="1" stroke="#f4f6f0" />
+                <path data-leg="1" d="M 400 130 C 510 142, 590 215, 720 165" pathLength="1" stroke="#d6ff3f" />
+                <path data-leg="2" d="M 720 165 C 835 120, 910 85, 1040 95" pathLength="1" stroke="#f4f6f0" />
+                <path data-leg="3" d="M 1040 95 L 1040 220" pathLength="1" stroke="#d6ff3f" />
+              </g>
+
+              <g class="traj-nodes" fill="#0e1015" stroke="#f4f6f0" stroke-width="1.8">
+                <circle cx="80" cy="220" r="6" />
+                <circle cx="400" cy="130" r="6" />
+                <circle cx="720" cy="165" r="6" />
+                <circle cx="1040" cy="95" r="6" />
+                <circle cx="1040" cy="220" r="6" stroke="#d6ff3f" />
+              </g>
+
+              <g id="traj-rider" transform="translate(80 220)">
+                <circle r="13" fill="#d6ff3f" opacity="0.28" />
+                <circle r="5" fill="#f4f6f0" />
+              </g>
+
+              <g fill="#98a2b3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">
+                <text x="80" y="290">01 TRYHACKME</text>
+                <text x="400" y="290" text-anchor="middle">02 BILISIM</text>
+                <text x="720" y="290" text-anchor="middle">03 PROJELER</text>
+                <text x="1040" y="290" text-anchor="end">04 JS &amp; HEDEF</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="trajectory-foot">
+            <p class="traj-tag" id="traj-tag">7. SINIFIN SONU</p>
+            <div class="traj-detail" aria-live="off">
+              <h3 id="traj-title">TryHackMe ile ilk kıvılcım</h3>
+              <p id="traj-body">
+                İnternette karşılaştığım TryHackMe sitesini görünce "Ben de böyle bir şey yapabilir miyim?" diye sordum. HTML ve CSS ile ilk sayfalarımı yazıp VS Code, GitHub ve Linux kurcalamaya başladım.
               </p>
             </div>
-          </article>
-
-          <article class="proje">
-            <img src="./proje-teknik.jpg" alt="Teknik Servis telefon tamiri görseli" loading="lazy">
-            <div>
-              <h3><a href="./teknik-servis.html">Teknik Servis (Bootstrap 5)</a></h3>
-              <p>
-                Bootstrap 5 grid sistemi, navbar, kartlar ve form bileşenlerini öğrenirken hazırladığım
-                tek sayfalık teknik servis arayüzü çalışması.
-              </p>
-              <p class="not">Bootstrap öğrenme çalışması. İçerikler örnektir.</p>
-              <p class="teknoloji">HTML · CSS · Bootstrap 5</p>
-              <p class="linkler"><a href="./teknik-servis.html">Çalışmayı aç</a></p>
+            <div class="traj-dots" id="traj-dots" aria-hidden="true">
+              <span class="is-active"></span>
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
-          </article>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <section id="iletisim" class="bolum">
-          <h2 class="etiket">İletişim</h2>
-          <p>Bir proje fikri ya da sorunuz varsa e-posta ile ulaşabilirsiniz.</p>
-          <p class="linkler">
-            <a href="mailto:eymenakengin@gmail.com">eymenakengin@gmail.com</a>
-            <a href="https://github.com/eymenakengin-sketch" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </p>
-        </section>
+      <section id="yetkinlikler" class="skills-section" aria-labelledby="yetkinlik-baslik">
+        <div class="section-shell">
+          <div class="skills-head" data-reveal>
+            <p class="eyebrow">TEKNİK YETKİNLİKLER</p>
+            <h2 id="yetkinlik-baslik" class="section-title">
+              Kullandığım araçlar ve <span class="serif-word">öğrenme</span> pratiğim.
+            </h2>
+          </div>
 
-        <footer class="alt">
-          &copy; <span id="yil">2026</span> Eymen Akengin
-        </footer>
-      </main>
+          <div class="skills-ledger" id="skills-ledger" data-reveal></div>
+        </div>
+      </section>
 
-    </div>
-  </div>
-</body>
+      <section id="iletisim" class="contact-section" aria-labelledby="iletisim-baslik">
+        <div class="section-shell contact-grid">
+          <div data-reveal>
+            <p class="eyebrow">İLETİŞİM</p>
+            <h2 id="iletisim-baslik" class="section-title">
+              Bir proje fikri ya da <span class="serif-word">sorunuz</span> için yazın.
+            </h2>
+            <p class="section-body">
+              Küçük bir web sitesi fikri, öneri ya da soru paylaşmak isterseniz doğrudan e-posta veya GitHub üzerinden ulaşabilirsiniz.
+            </p>
+            <div class="contact-direct">
+              <a href="mailto:eymenakengin@gmail.com" class="contact-email">eymenakengin@gmail.com</a>
+              <button type="button" class="copy-btn" id="copy-email">E-postayı kopyala</button>
+              <a href="https://github.com/eymenakengin-sketch" target="_blank" rel="noopener noreferrer" class="copy-btn">GitHub</a>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate data-reveal>
+            <label>
+              <span>Adınız</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Adınız ve soyadınız" />
+            </label>
+            <label>
+              <span>E-posta</span>
+              <input type="email" name="email" required autocomplete="email" placeholder="ornek@alanadi.com" />
+            </label>
+            <label>
+              <span>Kısa not</span>
+              <textarea name="note" rows="3" maxlength="1500" required placeholder="Proje fikri, geri bildirim veya merak ettiğiniz konu"></textarea>
+            </label>
+            <button type="submit" class="btn-primary btn-full">E-posta taslağı oluştur</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>EYMEN AKENGİN</span>
+        <span>© 2026 / GITHUB.COM/EYMENAKENGIN-SKETCH</span>
+        <a href="#ust">Yukarı dön ↑</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
 </html>
