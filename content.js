@@ -4,11 +4,11 @@ export const GITHUB_URL = 'https://github.com/eymenakengin-sketch';
 export const PROJECTS = [
   {
     id: 'pasa-oto-yikama',
-    tag: 'TEK SAYFA TASLAK',
+    tag: 'İŞLETME ARAYÜZÜ',
     title: 'Paşa Oto Yıkama & Otopark',
     year: '2026',
-    desc: 'Bir oto yıkama ve otopark işletmesi için hazırladığım tek sayfalık web sitesi taslağı: hizmetler, paketler, Google yorumları, WhatsApp ve yol tarifi bağlantıları.',
-    note: 'Örnek çalışma. İşletmeyle henüz anlaşma yapılmadı.',
+    desc: 'Hizmet paketleri, Google yorumları, WhatsApp ve yol tarifi akışını tek sayfada toplayan işletme arayüzü.',
+    note: 'Konsept çalışma',
     stack: ['HTML', 'CSS', 'JavaScript'],
     image: './proje-pasa.jpg',
     alt: 'Paşa Oto Yıkama web sitesi önizlemesi',
@@ -18,11 +18,11 @@ export const PROJECTS = [
   },
   {
     id: 'sirnak-haber',
-    tag: 'ÖĞRENME PROJESİ',
+    tag: 'HABER ARAYÜZÜ',
     title: 'Şırnak Haber',
     year: '2026',
-    desc: 'HTML, CSS ve biraz JavaScript öğrenirken yaptığım ilk web projelerinden biri: haber kartları, kategoriler, detay sayfası ve JavaScript ile arama.',
-    note: 'Öğrenme projesi. İçerikler örnektir, gerçek haber değildir.',
+    desc: 'Çoklu haber kartları, kategori düzeni, detay sayfası ve canlı JavaScript arama özelliği barındıran haber arayüzü.',
+    note: 'Kişisel proje',
     stack: ['HTML', 'CSS', 'JavaScript'],
     image: './proje-sirnak.png',
     alt: 'Şırnak Haber projesi önizlemesi',
@@ -35,8 +35,8 @@ export const PROJECTS = [
     tag: 'BOOTSTRAP 5',
     title: 'Teknik Servis',
     year: '2026',
-    desc: 'Bootstrap 5 grid sistemi, navbar, kartlar ve form bileşenlerini öğrenirken hazırladığım tek sayfalık teknik servis arayüzü çalışması.',
-    note: 'Bootstrap öğrenme çalışması. İçerikler örnektir.',
+    desc: 'Hizmet kartları, iletişim formu ve duyarlı ızgara düzeniyle hazırlanmış tek sayfalık teknik servis arayüzü.',
+    note: 'Konsept arayüz',
     stack: ['HTML', 'CSS', 'Bootstrap 5'],
     image: './proje-teknik.jpg',
     alt: 'Teknik Servis telefon tamiri arayüz çalışması',
@@ -48,24 +48,24 @@ export const PROJECTS = [
 
 export const PROCESS_STEPS = [
   {
-    tag: '7. SINIFIN SONU',
-    title: 'TryHackMe ile ilk kıvılcım',
-    body: 'İnternette karşılaştığım TryHackMe sitesini görünce "Ben de böyle bir şey yapabilir miyim?" diye sordum. HTML ve CSS ile ilk sayfalarımı yazıp VS Code, GitHub ve Linux kurcalamaya başladım.',
+    tag: '01 / WEB ARAYÜZLERİ',
+    title: 'Modern ve duyarlı ön yüzler',
+    body: 'HTML, CSS ve JavaScript ile her ekran boyutunda tutarlı çalışan, hızlı yüklenen ve okunaklı web arayüzleri geliştiriyorum.',
   },
   {
-    tag: '9. SINIF',
-    title: 'Bilişim Teknolojileri alanı',
-    body: 'Bu merakı daha sistemli ilerletmek için lisede Bilişim Teknolojileri alanına geçtim. Bootstrap ile mobil uyumlu arayüzler tasarlamaya ve düzenli pratik yapmaya odaklandım.',
+    tag: '02 / İŞLETME ÇÖZÜMLERİ',
+    title: 'Yerel işletmeler için web siteleri',
+    body: 'Hizmet paketleri, konum yönlendirmesi, WhatsApp bağlantısı ve müşteri yorumlarını sade bir tek sayfa akışında bir araya getiriyorum.',
   },
   {
-    tag: 'EKİM 2026',
-    title: 'İlk tamamlanan projeler ve NFC',
-    body: 'Flexbox navigasyon, hover efektleri ve çoklu kart düzeniyle Şırnak Haber sitesini tamamladım. Aynı dönemde NFC kart ve etiketleri programlayarak dijital kartvizit çözümleri ürettim.',
+    tag: '03 / NFC KARTVİZİT',
+    title: 'NFC dijital kartvizit uygulamaları',
+    body: 'NFC kart ve etiketleri programlayarak işletmeler ve bireyler için tek dokunuşla açılan dijital kartvizit çözümleri hazırlıyorum.',
   },
   {
-    tag: 'KASIM 2026 VE İLERİSİ',
-    title: 'JavaScript ve gelecek hedefleri',
-    body: 'DOM manipülasyonu ve interaktif ödeme simülasyonu gibi pratiklerle dinamik sayfalara geçtim. Uzun vadede full-stack web, backend, Python ve donanım/drone yazılımlarına açılmayı hedefliyorum.',
+    tag: '04 / DİNAMİK YAPI',
+    title: 'Etkileşimli JavaScript bileşenleri',
+    body: 'Canlı arama, form doğrulama, DOM durum yönetimi ve kaydırmaya duyarlı hareketlerle statik sayfaları çalışan arayüzlere dönüştürüyorum.',
   },
 ];
 
@@ -78,11 +78,11 @@ export const SKILLS = [
   {
     num: '02',
     group: 'JavaScript ve Etkileşim',
-    items: 'Değişkenler, koşullar, fonksiyonlar, DOM manipülasyonu, form doğrulama, arama filtreleme ve kaydırmaya duyarlı arayüz hareketleri.',
+    items: 'DOM manipülasyonu, form doğrulama, canlı arama filtreleme ve kaydırmaya duyarlı arayüz hareketleri.',
   },
   {
     num: '03',
     group: 'Geliştirme Ortamı ve Araçlar',
-    items: 'VS Code, Git ve GitHub Pages yayınlama, Linux ekosistemi, NFC kart/etiket programlama ve yapay zekâyı kodun mantığını kavramak için öğretmen gibi kullanma.',
+    items: 'VS Code, Git ve GitHub Pages yayınlama, Linux ortamı, NFC kart ve etiket programlama.',
   },
 ];
