@@ -56,14 +56,14 @@
           Menü
         </button>
       </div>
-
-      <div class="mobile-menu" id="mobile-menu" hidden>
-        <a href="#projeler"><span>01</span> Projeler</a>
-        <a href="#yolculuk"><span>02</span> Yolculuk</a>
-        <a href="#yetkinlikler"><span>03</span> Yetkinlikler</a>
-        <a href="#iletisim"><span>04</span> İletişim</a>
-      </div>
     </header>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#projeler"><span>01</span> Projeler</a>
+      <a href="#yolculuk"><span>02</span> Yolculuk</a>
+      <a href="#yetkinlikler"><span>03</span> Yetkinlikler</a>
+      <a href="#iletisim"><span>04</span> İletişim</a>
+    </div>
 
     <main>
       <section id="ust" class="hero-stage" aria-label="Giriş sahnesi">
@@ -171,50 +171,58 @@
               viewBox="0 0 1120 320"
               class="trajectory-svg"
               role="img"
-              aria-label="7. sınıftan bugüne web geliştirme yolculuğunu gösteren çizim hattı"
+              aria-label="Web arayüzleri, işletme çözümleri, NFC kartvizit ve dinamik yapı odak alanları"
             >
               <g class="traj-grid" stroke="rgba(244,246,240,0.08)" stroke-width="1">
                 <line x1="80" y1="260" x2="1040" y2="260" />
-                <line x1="80" y1="60" x2="80" y2="260" />
-                <line x1="400" y1="60" x2="400" y2="260" stroke-dasharray="4 6" />
-                <line x1="720" y1="60" x2="720" y2="260" stroke-dasharray="4 6" />
-                <line x1="1040" y1="60" x2="1040" y2="260" stroke-dasharray="4 6" />
+                <line x1="80" y1="50" x2="80" y2="260" />
+                <line x1="320" y1="50" x2="320" y2="260" stroke-dasharray="4 6" />
+                <line x1="560" y1="50" x2="560" y2="260" stroke-dasharray="4 6" />
+                <line x1="800" y1="50" x2="800" y2="260" stroke-dasharray="4 6" />
+                <line x1="1040" y1="50" x2="1040" y2="260" stroke-dasharray="4 6" />
               </g>
 
               <g id="traj-ghosts" fill="none" stroke="rgba(244,246,240,0.16)" stroke-width="1.5" stroke-dasharray="4 6">
-                <path d="M 80 220 C 170 220, 220 110, 400 130" />
-                <path d="M 400 130 C 510 142, 590 215, 720 165" />
-                <path d="M 720 165 C 835 120, 910 85, 1040 95" />
-                <path d="M 1040 95 L 1040 220" />
+                <path d="M 80 230 C 160 230, 220 175, 320 175" />
+                <path d="M 320 175 C 410 175, 470 135, 560 135" />
+                <path d="M 560 135 C 650 135, 710 100, 800 100" />
+                <path d="M 800 100 C 890 100, 950 68, 1040 68" />
               </g>
 
               <g id="traj-legs" fill="none" stroke-width="2.5" stroke-linecap="round">
-                <path data-leg="0" d="M 80 220 C 170 220, 220 110, 400 130" pathLength="1" stroke="#f4f6f0" />
-                <path data-leg="1" d="M 400 130 C 510 142, 590 215, 720 165" pathLength="1" stroke="#d6ff3f" />
-                <path data-leg="2" d="M 720 165 C 835 120, 910 85, 1040 95" pathLength="1" stroke="#f4f6f0" />
-                <path data-leg="3" d="M 1040 95 L 1040 220" pathLength="1" stroke="#d6ff3f" />
+                <path data-leg="0" d="M 80 230 C 160 230, 220 175, 320 175" pathLength="1" stroke="#f4f6f0" />
+                <path data-leg="1" d="M 320 175 C 410 175, 470 135, 560 135" pathLength="1" stroke="#d6ff3f" />
+                <path data-leg="2" d="M 560 135 C 650 135, 710 100, 800 100" pathLength="1" stroke="#f4f6f0" />
+                <path data-leg="3" d="M 800 100 C 890 100, 950 68, 1040 68" pathLength="1" stroke="#d6ff3f" />
               </g>
 
               <g class="traj-nodes" fill="#0e1015" stroke="#f4f6f0" stroke-width="1.8">
-                <circle cx="80" cy="220" r="6" />
-                <circle cx="400" cy="130" r="6" />
-                <circle cx="720" cy="165" r="6" />
-                <circle cx="1040" cy="95" r="6" />
-                <circle cx="1040" cy="220" r="6" stroke="#d6ff3f" />
+                <circle cx="80" cy="230" r="6" />
+                <circle cx="320" cy="175" r="6" />
+                <circle cx="560" cy="135" r="6" />
+                <circle cx="800" cy="100" r="6" />
+                <circle cx="1040" cy="68" r="6" stroke="#d6ff3f" />
               </g>
 
-              <g id="traj-rider" transform="translate(80 220)">
+              <g id="traj-rider" transform="translate(80 230)">
                 <circle r="13" fill="#d6ff3f" opacity="0.28" />
                 <circle r="5" fill="#f4f6f0" />
               </g>
 
-              <g fill="#98a2b3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">
-                <text x="80" y="290">01 ARAYUZ</text>
-                <text x="400" y="290" text-anchor="middle">02 ISLETME</text>
-                <text x="720" y="290" text-anchor="middle">03 NFC</text>
-                <text x="1040" y="290" text-anchor="end">04 DINAMIK</text>
+              <g class="traj-svg-labels" fill="#98a2b3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">
+                <text x="80" y="290">01 ARAYÜZ</text>
+                <text x="380" y="290" text-anchor="middle">02 İŞLETME</text>
+                <text x="680" y="290" text-anchor="middle">03 NFC</text>
+                <text x="1040" y="290" text-anchor="end">04 DİNAMİK</text>
               </g>
             </svg>
+
+            <div class="traj-mobile-steps" id="traj-mobile-steps" aria-hidden="true">
+              <span class="is-active">01 Arayüz</span>
+              <span>02 İşletme</span>
+              <span>03 NFC</span>
+              <span>04 Dinamik</span>
+            </div>
           </div>
 
           <div class="trajectory-foot">

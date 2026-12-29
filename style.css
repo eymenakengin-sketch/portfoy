@@ -160,12 +160,13 @@ a {
   position: fixed;
   inset: 0;
   z-index: 45;
-  background: rgba(12, 17, 16, 0.97);
+  background: rgba(14, 16, 21, 0.98);
+  backdrop-filter: blur(16px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1.5rem;
-  padding: 2rem;
+  padding: 5.5rem 2rem 2.5rem;
 }
 
 .mobile-menu[hidden] {
@@ -179,6 +180,13 @@ a {
   font-family: var(--font-display);
   font-size: 1.75rem;
   letter-spacing: -0.02em;
+  color: var(--ink);
+  transition: color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.mobile-menu a:hover {
+  color: var(--accent);
+  transform: translateX(6px);
 }
 
 .mobile-menu a span {
@@ -263,7 +271,7 @@ a {
 /* Stage 1: Layered Hero (SELENE architecture) */
 .hero-stage {
   position: relative;
-  height: 320svh;
+  height: 240svh;
 }
 
 .hero-pin {
@@ -408,7 +416,7 @@ a {
   position: absolute;
   inset: 100% 0 auto 0;
   height: 110svh;
-  background: var(--bg);
+  background: linear-gradient(to bottom, transparent 0%, var(--bg) 28%, var(--bg) 100%);
 }
 
 .hero-hud {
@@ -465,7 +473,7 @@ a {
 /* Stage 2: Sideways Reel (SELENE MissionLog architecture) */
 .reel-stage {
   position: relative;
-  height: 300svh;
+  height: 230svh;
   background: var(--bg);
 }
 
@@ -693,7 +701,7 @@ a {
 /* Stage 3: Drawn Path (SELENE Trajectory architecture) */
 .trajectory-stage {
   position: relative;
-  height: 300svh;
+  height: 220svh;
   background: var(--bg);
 }
 
@@ -733,13 +741,40 @@ a {
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
 }
 
 .trajectory-svg {
   width: 100%;
   height: auto;
   max-height: 100%;
+}
+
+.traj-mobile-steps {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.traj-mobile-steps span {
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--surface);
+  transition: border-color 220ms var(--ease-out), color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+.traj-mobile-steps span.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .trajectory-foot {
@@ -1024,6 +1059,25 @@ a {
   }
 }
 
+@media (max-width: 768px) {
+  .traj-svg-labels {
+    display: none;
+  }
+
+  .traj-mobile-steps {
+    display: grid;
+  }
+
+  .hero-stage {
+    height: 200svh;
+  }
+
+  .reel-stage,
+  .trajectory-stage {
+    height: 190svh;
+  }
+}
+
 @media (max-width: 600px) {
   .hud-tl,
   .hud-tr {
@@ -1042,3 +1096,18 @@ a {
     padding: 4.75rem 1.25rem 1.5rem;
   }
 }
+
+@keyframes dampedShake {
+  0% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  32% { transform: translateX(7.5px); }
+  48% { transform: translateX(-5.5px); }
+  65% { transform: translateX(3.5px); }
+  82% { transform: translateX(-1.5px); }
+  100% { transform: translateX(0); }
+}
+
+.is-shaking {
+  animation: dampedShake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+

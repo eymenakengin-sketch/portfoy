@@ -234,6 +234,7 @@ function setupTrajectory() {
   const titleEl = document.getElementById('traj-title');
   const bodyEl = document.getElementById('traj-body');
   const dots = Array.from(stage.querySelectorAll('#traj-dots span'));
+  const mobileSteps = Array.from(stage.querySelectorAll('#traj-mobile-steps span'));
 
   legs.forEach((path) => {
     path.style.strokeDasharray = '1 1';
@@ -255,6 +256,7 @@ function setupTrajectory() {
       if (titleEl) titleEl.textContent = info.title;
       if (bodyEl) bodyEl.textContent = info.body;
       dots.forEach((dot, i) => dot.classList.toggle('is-active', i <= step));
+      mobileSteps.forEach((pill, i) => pill.classList.toggle('is-active', i === step));
     }
 
     legs.forEach((path, i) => {
@@ -297,10 +299,14 @@ function setupInteractions() {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.textContent = open ? 'Kapat' : 'Menü';
       menu.hidden = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
     };
     toggle.addEventListener('click', () => setOpen(menu.hidden));
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setOpen(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) setOpen(false);
     });
   }
 
@@ -329,6 +335,9 @@ function setupInteractions() {
 
       if (!form.checkValidity() || !name || !email || !note) {
         formStatus.textContent = 'Lütfen tüm alanları geçerli biçimde doldurun.';
+        form.classList.remove('is-shaking');
+        void form.offsetWidth;
+        form.classList.add('is-shaking');
         return;
       }
       const subject = encodeURIComponent(`Portföy İletişim: ${name}`);
