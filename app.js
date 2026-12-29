@@ -129,7 +129,7 @@ function setupHero() {
   const hudProgress = document.getElementById('hud-progress');
   const hudDepth = document.getElementById('hud-depth');
 
-  const labels = ['01 / PAŞA OTO YIKAMA', '02 / ŞIRNAK HABER', '03 / TEKNİK SERVİS'];
+  const labels = ['01 / PAŞA OTO YIKAMA'];
   let activeSlide = 0;
 
   drive(stage, (p) => {
@@ -163,7 +163,7 @@ function setupHero() {
       }
     }
 
-    const nextSlide = p < 0.3 ? 0 : p < 0.6 ? 1 : 2;
+    const nextSlide = labels.length > 1 ? (p < 0.3 ? 0 : p < 0.6 ? 1 : 2) : 0;
     if (nextSlide !== activeSlide) {
       activeSlide = nextSlide;
       if (caption) caption.textContent = labels[activeSlide];
@@ -187,6 +187,15 @@ function setupReel(cards) {
   const barFill = document.getElementById('reel-bar-fill');
   const indexEl = document.getElementById('reel-index');
   if (!stage || !track || cards.length === 0) return;
+
+  if (cards.length === 1) {
+    cards[0].classList.add('is-focus');
+    cards[0].style.opacity = '1';
+    cards[0].style.transform = 'scale(1)';
+    if (barFill) barFill.style.transform = 'scaleX(1)';
+    if (indexEl) indexEl.textContent = '01';
+    return;
+  }
 
   drive(stage, (p) => {
     const vw = window.innerWidth;
