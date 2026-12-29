@@ -129,7 +129,7 @@ function setupHero() {
   const hudProgress = document.getElementById('hud-progress');
   const hudDepth = document.getElementById('hud-depth');
 
-  const labels = ['01 / PAŞA OTO YIKAMA'];
+  const labels = ['01 / PAŞA OTO YIKAMA', '02 / AVUKAT & HUKUK ŞABLONU'];
   let activeSlide = 0;
 
   drive(stage, (p) => {
@@ -163,7 +163,7 @@ function setupHero() {
       }
     }
 
-    const nextSlide = labels.length > 1 ? (p < 0.3 ? 0 : p < 0.6 ? 1 : 2) : 0;
+    const nextSlide = labels.length > 1 ? (p < 0.5 ? 0 : 1) : 0;
     if (nextSlide !== activeSlide) {
       activeSlide = nextSlide;
       if (caption) caption.textContent = labels[activeSlide];
