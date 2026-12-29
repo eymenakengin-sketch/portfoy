@@ -12,7 +12,7 @@ export const PROJECTS = [
     stack: ['HTML', 'CSS', 'JavaScript'],
     image: './proje-pasa.png',
     alt: 'Paşa Oto Yıkama web sitesi önizlemesi',
-    liveUrl: 'https://pasaotoyikama.netlify.app/',
+    liveUrl: 'https://pasaotoyikama.pages.dev/',
     liveLabel: 'Siteyi aç',
     repoUrl: 'https://github.com/eymenakengin-sketch/pasa-oto-yikama',
   },
@@ -26,9 +26,9 @@ export const PROJECTS = [
     stack: ['HTML', 'CSS', 'JavaScript'],
     image: './proje-avukat.png',
     alt: 'Avukat ve Hukuk Bürosu şablonu önizlemesi',
-    liveUrl: 'https://nexis-avukat-sablon.netlify.app/',
+    liveUrl: 'https://nexis-avukat.pages.dev/',
     liveLabel: 'Siteyi aç',
-    repoUrl: '',
+    repoUrl: 'https://github.com/eymenakengin-sketch/nexis-avukat',
   },
 ];
 
