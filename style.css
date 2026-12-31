@@ -256,6 +256,8 @@ a {
 }
 
 .btn-ghost {
+  background: transparent;
+  appearance: none;
   border-color: var(--line);
   color: var(--ink);
 }
