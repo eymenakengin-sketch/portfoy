@@ -143,6 +143,7 @@
       .case-section {
         padding: clamp(3rem, 6vw, 5rem) 0;
         border-bottom: 1px solid var(--line);
+        scroll-margin-top: 4.75rem;
       }
       .problem-grid {
         display: grid;
@@ -311,6 +312,7 @@
       /* CTA */
       .case-cta {
         padding: clamp(3rem, 6vw, 5rem) 0;
+        scroll-margin-top: 4.75rem;
       }
       .cta-panel {
         background: var(--surface);
@@ -349,14 +351,6 @@
         .arch-grid,
         .cta-panel {
           grid-template-columns: 1fr;
-        }
-      }
-      @media (max-width: 720px) {
-        .site-nav {
-          display: none;
-        }
-        .menu-toggle {
-          display: inline-flex;
         }
       }
     </style>
@@ -701,6 +695,12 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && !menu.hidden) setOpen(false);
         });
+        const desktopMq = window.matchMedia('(min-width: 901px)');
+        if (desktopMq.addEventListener) {
+          desktopMq.addEventListener('change', (e) => {
+            if (e.matches && !menu.hidden) setOpen(false);
+          });
+        }
       }
 
       const copyBtn = document.getElementById('copy-demo-email');

@@ -85,6 +85,10 @@ function renderProjects() {
       secLink.className = 'project-link';
       secLink.href = project.secondaryUrl;
       secLink.textContent = project.secondaryLabel || 'Detay';
+      if (project.secondaryUrl.startsWith('http')) {
+        secLink.target = '_blank';
+        secLink.rel = 'noopener noreferrer';
+      }
       links.appendChild(secLink);
     }
 
@@ -171,12 +175,12 @@ function setupHero() {
       if (frame) {
         frame.style.transform = `translate3d(0, ${-exit * 82}vh, 0)`;
       }
-    }
 
-    const nextSlide = p < 0.32 ? 0 : p < 0.64 ? 1 : 2;
-    if (nextSlide !== activeSlide) {
-      activeSlide = nextSlide;
-      if (caption) caption.textContent = labels[activeSlide];
+      const nextSlide = p < 0.32 ? 0 : p < 0.64 ? 1 : 2;
+      if (nextSlide !== activeSlide) {
+        activeSlide = nextSlide;
+        if (caption) caption.textContent = labels[activeSlide];
+      }
     }
 
     if (hud) {
@@ -207,6 +211,8 @@ function setupReel(cards) {
     return;
   }
 
+  const photos = cards.map((card) => card.querySelector('.project-photo'));
+
   drive(stage, (p) => {
     const vw = window.innerWidth;
     const k = range(p, 0.05, 0.95);
@@ -214,28 +220,33 @@ function setupReel(cards) {
     const travel = Math.max(0, track.scrollWidth - parentRect.width);
     track.style.transform = `translate3d(${-k * travel}px, 0, 0)`;
 
-    let nearest = 0;
-    let best = Infinity;
     const focusX = vw > 900 ? vw * 0.62 : vw * 0.5;
-
-    cards.forEach((card, i) => {
+    const metrics = cards.map((card) => {
       const r = card.getBoundingClientRect();
       const off = (r.left + r.width / 2 - focusX) / vw;
-      const dist = Math.abs(off);
-      const focusFalloff = clamp(dist * 1.45);
-      card.style.opacity = String(1 - focusFalloff * 0.42);
-      card.style.transform = `scale(${1 - focusFalloff * 0.05})`;
-      const photo = card.querySelector('.project-photo');
-      if (photo && !reducedMotion) {
-        photo.style.transform = `translate3d(${(off * -42).toFixed(1)}px, 0, 0) scale(1.16)`;
-      }
-      if (dist < best) {
-        best = dist;
+      return { off, dist: Math.abs(off) };
+    });
+
+    let nearest = 0;
+    let best = Infinity;
+    metrics.forEach((m, i) => {
+      if (m.dist < best) {
+        best = m.dist;
         nearest = i;
       }
     });
 
-    cards.forEach((card, i) => card.classList.toggle('is-focus', i === nearest));
+    cards.forEach((card, i) => {
+      const { off, dist } = metrics[i];
+      const focusFalloff = clamp(dist * 1.45);
+      card.style.opacity = String(1 - focusFalloff * 0.42);
+      card.style.transform = `scale(${1 - focusFalloff * 0.05})`;
+      const photo = photos[i];
+      if (photo && !reducedMotion) {
+        photo.style.transform = `translate3d(${(off * -42).toFixed(1)}px, 0, 0) scale(1.16)`;
+      }
+      card.classList.toggle('is-focus', i === nearest);
+    });
 
     if (barFill) barFill.style.transform = `scaleX(${k})`;
     if (indexEl) indexEl.textContent = `0${nearest + 1}`;
@@ -247,6 +258,7 @@ function setupTrajectory() {
   if (!stage) return;
 
   const legs = Array.from(stage.querySelectorAll('#traj-legs path'));
+  const legLengths = legs.map((path) => path.getTotalLength());
   const rider = document.getElementById('traj-rider');
   const stepNum = document.getElementById('traj-step-num');
   const tagEl = document.getElementById('traj-tag');
@@ -282,7 +294,7 @@ function setupTrajectory() {
       const k = easeOutCubic(clamp(u - i));
       path.style.strokeDashoffset = String(1 - k);
       if (i === step && rider) {
-        const pt = path.getPointAtLength(path.getTotalLength() * k);
+        const pt = path.getPointAtLength(legLengths[i] * k);
         rider.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
       }
     });
@@ -327,6 +339,11 @@ function setupInteractions() {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.hidden) setOpen(false);
     });
+    const desktopMq = window.matchMedia('(min-width: 901px)');
+    const onDesktopChange = (e) => {
+      if (e.matches && !menu.hidden) setOpen(false);
+    };
+    if (desktopMq.addEventListener) desktopMq.addEventListener('change', onDesktopChange);
   }
 
   const copyBtn = document.getElementById('copy-email');
@@ -348,9 +365,9 @@ function setupInteractions() {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const note = String(data.get('note') || '').trim().slice(0, 1500);
+      const name = String(data.get('name') || '').trim().slice(0, 120);
+      const email = String(data.get('email') || '').trim().slice(0, 160);
+      const note = String(data.get('note') || '').trim().slice(0, 600);
 
       if (!form.checkValidity() || !name || !email || !note) {
         formStatus.textContent = 'Lütfen tüm alanları geçerli biçimde doldurun.';
@@ -360,8 +377,13 @@ function setupInteractions() {
         return;
       }
       const subject = encodeURIComponent(`Portföy İletişim: ${name}`);
-      const body = encodeURIComponent(`Gönderen: ${name}\nE-posta: ${email}\n\nNot:\n${note}`);
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      let bodyText = `Gönderen: ${name}\nE-posta: ${email}\n\nNot:\n${note}`;
+      let mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+      if (mailtoUrl.length > 1800) {
+        bodyText = bodyText.slice(0, 400);
+        mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+      }
+      window.location.href = mailtoUrl;
       formStatus.textContent = `E-posta uygulamanız açılmadıysa doğrudan ${CONTACT_EMAIL} adresine yazabilirsiniz.`;
     });
   }
