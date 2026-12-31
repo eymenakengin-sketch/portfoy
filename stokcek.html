@@ -687,12 +687,14 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <span>STOKÇEK · EYMEN AKENGİN</span>
-        <span>© 2026 / KAPALI KAYNAK ÜRÜN VİTRİNİ</span>
+        <span>© <span id="footer-year">2026</span> / KAPALI KAYNAK ÜRÜN VİTRİNİ</span>
         <a href="./index.html">Ana Portföy ↑</a>
       </div>
     </footer>
 
     <script>
+      const fy = document.getElementById('footer-year');
+      if (fy) fy.textContent = String(new Date().getFullYear());
       const toggle = document.getElementById('menu-toggle');
       const menu = document.getElementById('mobile-menu');
       if (toggle && menu) {

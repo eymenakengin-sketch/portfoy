@@ -6,6 +6,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 function renderProjects() {
   const track = document.getElementById('reel-track');
   if (!track) return [];
+  track.innerHTML = '';
 
   return PROJECTS.map((project, idx) => {
     const li = document.createElement('li');
@@ -102,6 +103,7 @@ function renderProjects() {
 function renderSkills() {
   const ledger = document.getElementById('skills-ledger');
   if (!ledger) return;
+  ledger.innerHTML = '';
 
   SKILLS.forEach((skill) => {
     const row = document.createElement('div');
@@ -388,6 +390,9 @@ function setupInteractions() {
     });
   }
 }
+
+const yearEl = document.getElementById('footer-year');
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
 const projectCards = renderProjects();
 renderSkills();
