@@ -80,6 +80,12 @@ function renderProjects() {
       repoLink.rel = 'noopener noreferrer';
       repoLink.textContent = 'GitHub';
       links.appendChild(repoLink);
+    } else if (project.secondaryUrl) {
+      const secLink = document.createElement('a');
+      secLink.className = 'project-link';
+      secLink.href = project.secondaryUrl;
+      secLink.textContent = project.secondaryLabel || 'Detay';
+      links.appendChild(secLink);
     }
 
     meta.append(head, desc, note, stack, links);
@@ -129,7 +135,11 @@ function setupHero() {
   const hudProgress = document.getElementById('hud-progress');
   const hudDepth = document.getElementById('hud-depth');
 
-  const labels = ['01 / PAŞA OTO YIKAMA', '02 / AVUKAT & HUKUK ŞABLONU'];
+  const labels = [
+    '01 / STOKÇEK — MOBİL STOK',
+    '02 / PAŞA OTO YIKAMA',
+    '03 / AVUKAT & HUKUK ŞABLONU',
+  ];
   let activeSlide = 0;
 
   drive(stage, (p) => {
@@ -163,7 +173,7 @@ function setupHero() {
       }
     }
 
-    const nextSlide = labels.length > 1 ? (p < 0.5 ? 0 : 1) : 0;
+    const nextSlide = p < 0.32 ? 0 : p < 0.64 ? 1 : 2;
     if (nextSlide !== activeSlide) {
       activeSlide = nextSlide;
       if (caption) caption.textContent = labels[activeSlide];

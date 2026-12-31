@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1015" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230e1015'/%3E%3Crect x='3' y='3' width='18' height='18' fill='none' stroke='%23d6ff3f' stroke-width='2'/%3E%3Cline x1='3' y1='15' x2='21' y2='15' stroke='%23d6ff3f' stroke-width='2'/%3E%3Cline x1='12' y1='3' x2='12' y2='21' stroke='%23d6ff3f' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <title>StokÇek — Tekstil Seri Fotoğraf & Çoklu E-Ticaret Stok Sistemi | Eymen Akengin</title>
+    <meta
+      name="description"
+      content="StokÇek: Tekstil ve çocuk giyim mağazaları için şeffaf kılavuzlu seri fotoğraf çekimi, izole model klasörleri ve platform bağımsız e-ticaret API/CSV aktarım ürünü."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      .case-main {
+        padding-top: 5.5rem;
+      }
+      .case-main code {
+        font-family: var(--font-mono);
+        font-size: 0.84em;
+        padding: 0.1rem 0.35rem;
+        border-radius: 5px;
+        background: rgba(244, 246, 240, 0.08);
+        color: var(--ink);
+      }
+      .case-shell {
+        width: min(1180px, 100% - clamp(2rem, 6vw, 5rem));
+        margin: 0 auto;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1.75rem;
+        transition: color 200ms var(--ease-out);
+      }
+      .back-link:hover {
+        color: var(--accent);
+      }
+
+      /* Hero */
+      .case-hero {
+        padding: clamp(2.2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 4.5rem);
+        border-bottom: 1px solid var(--line);
+      }
+      .case-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+      }
+      .case-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.38rem 0.85rem;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .case-badge.is-accent {
+        border-color: rgba(214, 255, 63, 0.35);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .case-badge.is-closed {
+        border-color: rgba(244, 246, 240, 0.22);
+        color: var(--muted);
+      }
+      .case-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        max-width: 18ch;
+      }
+      .case-lead {
+        margin: 1.35rem 0 0;
+        max-width: 44rem;
+        font-size: clamp(1rem, 1.35vw, 1.18rem);
+        color: var(--muted);
+      }
+      .case-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-top: 2rem;
+      }
+      .case-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2.75rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--line);
+      }
+      .metric-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1.15rem 1.25rem;
+      }
+      .metric-val {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: -0.02em;
+      }
+      .metric-label {
+        display: block;
+        margin-top: 0.3rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* Sections */
+      .case-section {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+      .info-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1.6rem;
+      }
+      .info-card.is-solution {
+        border-color: rgba(214, 255, 63, 0.28);
+        background: linear-gradient(180deg, rgba(214, 255, 63, 0.06), rgba(22, 25, 34, 0.95) 55%);
+      }
+      .info-card h3 {
+        margin: 0.65rem 0 0.75rem;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+      }
+      .info-card ul {
+        margin: 0;
+        padding-left: 1.15rem;
+        color: var(--muted);
+        display: grid;
+        gap: 0.6rem;
+      }
+      .info-card li strong {
+        color: var(--ink);
+      }
+
+      /* Screens gallery */
+      .screens-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin-top: 2.25rem;
+        align-items: start;
+      }
+      .screen-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 1.15rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .phone-bezel {
+        background: #07080b;
+        border-radius: 24px;
+        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+      }
+      .phone-bezel img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 17px;
+      }
+      .screen-step {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .screen-title {
+        margin: 0.25rem 0 0.4rem;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        letter-spacing: -0.015em;
+      }
+      .screen-desc {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .qukasoft-caption {
+        margin-top: 0.55rem;
+        padding: 0.85rem 0.95rem;
+        border-radius: 12px;
+        border: 1px solid rgba(214, 255, 63, 0.42);
+        background: rgba(214, 255, 63, 0.09);
+        font-size: 0.84rem;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      .qukasoft-caption strong {
+        color: var(--accent);
+      }
+
+      /* Platform banner */
+      .platform-banner {
+        margin-top: 2rem;
+        padding: 1.65rem 1.85rem;
+        border-radius: 18px;
+        border: 1px solid rgba(214, 255, 63, 0.35);
+        background: linear-gradient(135deg, rgba(214, 255, 63, 0.08), rgba(22, 25, 34, 0.96));
+      }
+      .platform-banner h3 {
+        margin: 0.45rem 0 0.6rem;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+      }
+      .platform-banner p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 58rem;
+      }
+      .platform-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 1.25rem;
+      }
+      .platform-chip {
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: var(--ink);
+      }
+      .platform-chip.is-demo {
+        border-color: rgba(214, 255, 63, 0.45);
+        color: var(--accent);
+      }
+
+      /* Engineering ledger */
+      .arch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+        margin-top: 2rem;
+      }
+      .arch-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1.35rem 1.45rem;
+      }
+      .arch-num {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--accent);
+        letter-spacing: 0.14em;
+      }
+      .arch-card h3 {
+        margin: 0.45rem 0 0.5rem;
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+      }
+      .arch-card p {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      /* CTA */
+      .case-cta {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+      }
+      .cta-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: clamp(1.75rem, 4vw, 3rem);
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 2rem;
+        align-items: center;
+      }
+      .cta-note {
+        margin-top: 0.85rem;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+      .cta-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      @media (max-width: 960px) {
+        .case-metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .screens-grid {
+          grid-template-columns: 1fr;
+          max-width: 440px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .problem-grid,
+        .arch-grid,
+        .cta-panel {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 720px) {
+        .site-nav {
+          display: none;
+        }
+        .menu-toggle {
+          display: inline-flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="./index.html" class="brand-mark" aria-label="Ana portföye dön">
+          <svg class="brand-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="3" y1="15" x2="21" y2="15" stroke="currentColor" stroke-width="1.5" />
+            <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span class="brand-word">EYMEN AKENGİN</span>
+        </a>
+
+        <nav class="site-nav" aria-label="StokÇek gezinme">
+          <a href="./index.html#projeler">← Portföy</a>
+          <a href="#ekranlar">Ekranlar</a>
+          <a href="#entegrasyon">Entegrasyonlar</a>
+          <a href="#mimari">Mimari</a>
+          <a href="#demo" class="nav-cta">Demo İste</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          Menü
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="./index.html#projeler"><span>00</span> Ana Portföy</a>
+      <a href="#ekranlar"><span>01</span> Ekranlar</a>
+      <a href="#entegrasyon"><span>02</span> Entegrasyonlar</a>
+      <a href="#mimari"><span>03</span> Mimari & Güvenlik</a>
+      <a href="#demo"><span>04</span> Demo İste</a>
+    </div>
+
+    <main class="case-main">
+      <section class="case-hero">
+        <div class="case-shell">
+          <a href="./index.html#projeler" class="back-link">← Tüm projelere dön</a>
+
+          <div class="case-badges">
+            <span class="case-badge is-accent">Android 15 APK · Web/PWA</span>
+            <span class="case-badge">Tekstil &amp; E-Ticaret Otomasyonu</span>
+            <span class="case-badge is-closed">Kapalı Kaynak Ürün</span>
+          </div>
+
+          <h1 class="case-title">
+            StokÇek — <span class="serif-word">seri çekim,</span> sıfır galeri karmaşası.
+          </h1>
+          <p class="case-lead">
+            Tekstil ve çocuk giyim depolarında onlarca modeli şeffaf <strong>Ön · Yan (Kol) · Arka</strong> kamera
+            kılavuzuyla izole SKU klasörlerine çeken, yaş/beden stoklarını seri kuyrukta işleyen ve bağlanan tüm
+            e-ticaret/ERP sistemlerine aktaran mobil ürün.
+          </p>
+
+          <div class="case-actions">
+            <a href="#demo" class="btn-primary">Canlı Demo / Kurulum İste</a>
+            <a href="#ekranlar" class="btn-ghost">Gerçek Ekranları İncele</a>
+          </div>
+
+          <div class="case-metrics">
+            <div class="metric-box">
+              <span class="metric-val">3 Açı</span>
+              <span class="metric-label">Şeffaf Ön · Yan · Arka Kılavuz</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val">%100</span>
+              <span class="metric-label">Çevrimdışı Depo Çalışması</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val">Çoklu API</span>
+              <span class="metric-label">Tüm E-Ticaret &amp; CSV/XML</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val">API 35</span>
+              <span class="metric-label">Android 15 Sertleştirilmiş APK</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <div class="case-shell">
+          <p class="eyebrow">SAHA PROBLEMİ &amp; ÇÖZÜM</p>
+          <h2 class="section-title">
+            Depodan panele geçen saatleri <span class="serif-word">dakikalara</span> indirir.
+          </h2>
+
+          <div class="problem-grid">
+            <article class="info-card">
+              <p class="eyebrow" style="color: #ff7b6b;">ÖNCESİ · KLASİK SÜREÇ</p>
+              <h3>Galeri karmaşası ve tekrarlı giriş</h3>
+              <ul>
+                <li><strong>Fotoğraflar birbirine karışır:</strong> Depoda çekilen 50 modelin ön, kol ve arka açıları telefon galerisinde tek yığında kaybolur.</li>
+                <li><strong>Yaş ve adet takibi kopar:</strong> "2 yaştan kaç tane vardı, bu fotoğraf 5 yaşın mıydı?" sorusu masada saatler harcatır.</li>
+                <li><strong>Canlı mağaza riski:</strong> Hatalı veya eksik fotoğraflı ürünlerin doğrudan yayına alınması satış sayfasını bozar.</li>
+              </ul>
+            </article>
+
+            <article class="info-card is-solution">
+              <p class="eyebrow">SONRASI · STOKÇEK AKIŞI</p>
+              <h3>Klasör bazlı seri çekim kuyruğu</h3>
+              <ul>
+                <li><strong>Önce model klasörü açılır:</strong> İsim, fiyat ve yaş/beden adetleri (<code>2 Yaş ×4</code>, <code>5 Yaş ×4</code>, <code>9 Yaş ×2</code>) tek ekranda tanımlanır; her model kendi SKU klasöründe izole durur.</li>
+                <li><strong>Şeffaf vizör + sağda yaş kuyruğu:</strong> Kamera sırasıyla Ön → Yan → Arka silüetini gösterir; tek dokunuşla kalan yaşlara kopyalama yapılır.</li>
+                <li><strong>Taslak (Sandbox) doğrulamalı aktarım:</strong> Eksiksiz modeller standart JSON/CSV paketine dönüşür, hedef e-ticaret paneline güvenle aktarılır.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="ekranlar" class="case-section">
+        <div class="case-shell">
+          <p class="eyebrow">GERÇEK UYGULAMA EKRANLARI</p>
+          <h2 class="section-title">
+            Üç adımda <span class="serif-word">çek, klasörle, aktar.</span>
+          </h2>
+          <p class="section-body">
+            Aşağıdaki görseller Android 15 cihazda çalışan gerçek StokÇek APK arayüzünden alınmıştır (örnek çocuk
+            giyim modelleriyle doldurulmuştur).
+          </p>
+
+          <div class="screens-grid">
+            <article class="screen-card">
+              <div class="phone-bezel">
+                <img
+                  src="./assets/stokcek-kamera.jpg"
+                  alt="StokÇek canlı kamera vizörü, şeffaf ön hiza elbise silüeti ve sağda yaş kuyruğu"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <span class="screen-step">01 / CANLI SERİ VİZÖR</span>
+                <h3 class="screen-title">Şeffaf Kılavuz &amp; Yaş Kuyruğu</h3>
+                <p class="screen-desc">
+                  Arka kamera üzerinde <strong>Ön → Yan (Kol) → Arka</strong> şeffaf elbise hizası açılır. Sağ
+                  kenardaki yaş kuyruğu (<code>2 Yaş</code>, <code>5 Yaş</code>, <code>9 Yaş</code>) çekim yaptıkça otomatik ilerler.
+                </p>
+              </div>
+            </article>
+
+            <article class="screen-card">
+              <div class="phone-bezel">
+                <img
+                  src="./assets/stokcek-depo.jpg"
+                  alt="StokÇek izole model klasörleri deposu ve yaş bazlı stok kartları"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <span class="screen-step">02 / MODEL KLASÖRLERİ</span>
+                <h3 class="screen-title">İzole SKU &amp; Stok Takibi</h3>
+                <p class="screen-desc">
+                  Her model tekil SKU (<code>MDL-2026-001</code>), kapak görseli, <code>ÖN · YAN · ARK</code> tamamlanma durumu ve yaş
+                  bazlı stok rozetleriyle cihazda çevrimdışı saklanır.
+                </p>
+              </div>
+            </article>
+
+            <article class="screen-card">
+              <div class="phone-bezel">
+                <img
+                  src="./assets/stokcek-aktarim.jpg"
+                  alt="StokÇek e-ticaret API sandbox önizlemesi ve CSV dışa aktarım ekranı"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <span class="screen-step">03 / PLATFORM BAĞIMSIZ AKTARIM</span>
+                <h3 class="screen-title">API Sandbox &amp; CSV Çıktısı</h3>
+                <p class="screen-desc">
+                  3 açısı tamamlanan modeller standart ürün + varyant + görsel JSON paketine ve Excel uyumlu CSV
+                  dosyasına dönüşür.
+                </p>
+                <div class="qukasoft-caption">
+                  <strong>ÖNEMLİ NOT — Sadece Qukasoft değildir!</strong> Ekranda görünen <strong>Qukasoft</strong>
+                  bağlantısı <strong>yalnızca gösterimlik (örnek adaptör)</strong> olarak yer almaktadır. Qukasoft
+                  dahildir; REST API, Webhook veya XML/CSV destekleyen <strong>tüm e-ticaret ve ERP sistemlerine</strong>
+                  bağlanır.
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="entegrasyon" class="case-section">
+        <div class="case-shell">
+          <p class="eyebrow">PLATFORM BAĞIMSIZ MİMARİ</p>
+          <h2 class="section-title">
+            Tek bir panele bağlı değil, <span class="serif-word">bağlanan her şeye</span> uyumlu.
+          </h2>
+
+          <div class="platform-banner">
+            <p class="eyebrow">ADAPTÖR KATMANI</p>
+            <h3>Standart Ürün → Varyant → Görsel Veri Paketi</h3>
+            <p>
+              StokÇek'in çekirdek veri modeli hedef platformdan tamamen bağımsızdır. Ekrandaki
+              <strong>Qukasoft</strong> entegrasyonu yalnızca örnek olarak gösterilmiştir; mağazanız hangi altyapıyı
+              kullanıyorsa ilgili REST API adaptörü veya evrensel CSV/XML şablonuyla doğrudan entegre edilir.
+            </p>
+            <div class="platform-chips">
+              <span class="platform-chip is-demo">Qukasoft (Gösterimlik Örnek ✓)</span>
+              <span class="platform-chip">ikas</span>
+              <span class="platform-chip">Ticimax</span>
+              <span class="platform-chip">IdeaSoft</span>
+              <span class="platform-chip">T-Soft</span>
+              <span class="platform-chip">Shopify</span>
+              <span class="platform-chip">WooCommerce</span>
+              <span class="platform-chip">Trendyol / Hepsiburada</span>
+              <span class="platform-chip">Özel ERP &amp; XML / CSV</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mimari" class="case-section">
+        <div class="case-shell">
+          <p class="eyebrow">MÜHENDİSLİK &amp; GÜVENLİK KARARLARI</p>
+          <h2 class="section-title">
+            Saha dayanıklılığı ve <span class="serif-word">sertleştirilmiş</span> güvenlik.
+          </h2>
+          <p class="section-body">
+            StokÇek, ticari ürün güvenliği nedeniyle kapalı kaynak tutulmaktadır. Aşağıda uygulamanın temel mimari ve
+            bağımsız güvenlik denetimiyle doğrulanan mühendislik katmanları özetlenmiştir.
+          </p>
+
+          <div class="arch-grid">
+            <article class="arch-card">
+              <span class="arch-num">01 / EN AZ YETKİ (LEAST PRIVILEGE)</span>
+              <h3>Tam Çevrimdışı Android APK</h3>
+              <p>
+                Android sürümü yalnızca <code>CAMERA</code> ve <code>VIBRATE</code> izinlerini kullanır;
+                <code>INTERNET</code> ve <code>RECORD_AUDIO</code> izinleri kaldırılmıştır. Depoda internet
+                olmasa bile IndexedDB üzerinde yüzlerce fotoğraf kayıpsız depolanır.
+              </p>
+            </article>
+
+            <article class="arch-card">
+              <span class="arch-num">02 / WEBVIEW &amp; ORIGIN İZOLASYONU</span>
+              <h3>Fail-Closed Güvenlik Politikası</h3>
+              <p>
+                Yerel arayüz <code>WebViewAssetLoader</code> üzerinden güvenli HTTPS origin'de sunulur. Eşleşmeyen
+                tüm istekler <code>403 Forbidden</code> ile kesilir; kamera izni yalnızca doğrulanmış origin
+                bileşenlerine verilir.
+              </p>
+            </article>
+
+            <article class="arch-card">
+              <span class="arch-num">03 / ANDROID 15 (API 35) UYUMU</span>
+              <h3>Edge-to-Edge &amp; Scoped Storage</h3>
+              <p>
+                Sistem çubukları ve klavye boşlukları Android 15 <code>WindowInsets</code> kurallarıyla yönetilir.
+                Dışa aktarılan JPEG (<code>Pictures/StokCek</code>) ve CSV (<code>Download/StokCek</code>) dosyaları
+                genel depolama izni istemeden <code>MediaStore</code> ile yazılır.
+              </p>
+            </article>
+
+            <article class="arch-card">
+              <span class="arch-num">04 / VERİ BÜTÜNLÜĞÜ &amp; DENETİM</span>
+              <h3>JPEG Magic-Byte &amp; CSV Injection Koruması</h3>
+              <p>
+                Görsel dışa aktarımlarında <code>FF D8 FF</code> JPEG başlık doğrulaması, CSV çıktılarında Excel
+                Formül Enjeksiyonu koruması uygulanır. Canlı mağaza güvenliği için varsayılan mod Sandbox/Taslak
+                olarak çalışır.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" class="case-cta">
+        <div class="case-shell">
+          <div class="cta-panel">
+            <div>
+              <p class="eyebrow">DEMO &amp; KURUMSAL ENTEGRASYON</p>
+              <h2 class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.6rem);">
+                Mağazanız için <span class="serif-word">canlı demo</span> talep edin.
+              </h2>
+              <p class="section-body">
+                StokÇek'i kendi e-ticaret altyapınızla (Qukasoft, ikas, Ticimax, Shopify veya özel ERP) test etmek,
+                kurulum bilgisi almak veya teknik inceleme görüşmesi yapmak için doğrudan ulaşabilirsiniz.
+              </p>
+              <p class="cta-note">
+                Not: StokÇek kapalı kaynak bir üründür; kaynak kod ve kurulum paketi yalnızca yetkilendirilmiş demo
+                taleplerinde paylaşılır.
+              </p>
+            </div>
+            <div class="cta-buttons">
+              <a
+                href="mailto:eymenakengin@gmail.com?subject=Stok%C3%87ek%20Demo%20ve%20Entegrasyon%20Talebi"
+                class="btn-primary"
+              >
+                E-posta ile Demo İste
+              </a>
+              <button type="button" class="btn-ghost" id="copy-demo-email">
+                eymenakengin@gmail.com · Kopyala
+              </button>
+              <a href="./index.html" class="btn-ghost">Ana Portföye Dön</a>
+              <span
+                id="demo-copy-status"
+                role="status"
+                aria-live="polite"
+                style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); min-height: 1.2em;"
+              ></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>STOKÇEK · EYMEN AKENGİN</span>
+        <span>© 2026 / KAPALI KAYNAK ÜRÜN VİTRİNİ</span>
+        <a href="./index.html">Ana Portföy ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        const setOpen = (open) => {
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.textContent = open ? 'Kapat' : 'Menü';
+          menu.hidden = !open;
+          document.body.style.overflow = open ? 'hidden' : '';
+        };
+        toggle.addEventListener('click', () => setOpen(menu.hidden));
+        menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-demo-email');
+      const copyStatus = document.getElementById('demo-copy-status');
+      if (copyBtn && copyStatus) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('eymenakengin@gmail.com');
+            copyStatus.textContent = 'E-posta adresi kopyalandı.';
+          } catch {
+            copyStatus.textContent = 'eymenakengin@gmail.com';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

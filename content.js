@@ -3,6 +3,22 @@ export const GITHUB_URL = 'https://github.com/eymenakengin-sketch';
 
 export const PROJECTS = [
   {
+    id: 'stokcek',
+    tag: 'MOBİL ÜRÜN · KAPALI KAYNAK',
+    title: 'StokÇek — Tekstil Seri Fotoğraf & Stok Sistemi',
+    year: '2026',
+    desc: 'Şeffaf Ön · Yan · Arka elbise kılavuzu, izole SKU klasörleri, çevrimdışı Android 15 deposu ve tüm e-ticaret/ERP sistemlerine bağlanabilen adaptör mimarisi.',
+    note: 'Kapalı kaynak ticari ürün · Android APK & Web/PWA',
+    stack: ['Android 15', 'IndexedDB', 'REST API / CSV', 'WebView Security'],
+    image: './proje-stokcek.png',
+    alt: 'StokÇek mobil kamera vizörü, model klasörleri ve API aktarım önizlemesi',
+    liveUrl: './stokcek.html',
+    liveLabel: 'Ürünü incele',
+    secondaryUrl: './stokcek.html#demo',
+    secondaryLabel: 'Demo iste',
+    repoUrl: null,
+  },
+  {
     id: 'pasa-oto-yikama',
     tag: 'İŞLETME ARAYÜZÜ',
     title: 'Paşa Oto Yıkama & Otopark',
@@ -44,14 +60,14 @@ export const PROCESS_STEPS = [
     body: 'Hizmet paketleri, konum yönlendirmesi, WhatsApp bağlantısı ve müşteri yorumlarını sade bir tek sayfa akışında bir araya getiriyorum.',
   },
   {
-    tag: '03 / NFC KARTVİZİT',
-    title: 'NFC dijital kartvizit uygulamaları',
-    body: 'NFC kart ve etiketleri programlayarak işletmeler ve bireyler için tek dokunuşla açılan dijital kartvizit çözümleri hazırlıyorum.',
+    tag: '03 / MOBİL & NFC ÇÖZÜMLER',
+    title: 'Saha uygulamaları ve NFC kartvizitler',
+    body: 'Tekstil stok otomasyonu için çevrimdışı Android uygulamaları ve tek dokunuşla açılan NFC dijital kartvizit sistemleri hazırlıyorum.',
   },
   {
     tag: '04 / DİNAMİK YAPI',
-    title: 'Etkileşimli JavaScript bileşenleri',
-    body: 'Canlı arama, form doğrulama, DOM durum yönetimi ve kaydırmaya duyarlı hareketlerle statik sayfaları çalışan arayüzlere dönüştürüyorum.',
+    title: 'Etkileşimli JavaScript ve API akışları',
+    body: 'Canlı kamera vizörü, IndexedDB yerel depolama, e-ticaret API/CSV aktarımı ve kaydırmaya duyarlı arayüz hareketleri geliştiriyorum.',
   },
 ];
 
@@ -63,12 +79,12 @@ export const SKILLS = [
   },
   {
     num: '02',
-    group: 'JavaScript ve Etkileşim',
-    items: 'DOM manipülasyonu, form doğrulama, canlı arama filtreleme ve kaydırmaya duyarlı arayüz hareketleri.',
+    group: 'JavaScript, Kamera ve Depolama',
+    items: 'DOM manipülasyonu, getUserMedia canlı kamera akışı, IndexedDB çevrimdışı veri yönetimi, REST API / CSV entegrasyonları ve kaydırmaya duyarlı arayüz hareketleri.',
   },
   {
     num: '03',
-    group: 'Geliştirme Ortamı ve Araçlar',
-    items: 'VS Code, Git ve GitHub Pages yayınlama, Linux ortamı, NFC kart ve etiket programlama.',
+    group: 'Mobil Paketleme, Bulut ve Araçlar',
+    items: 'Android 15 (API 35) sertleştirilmiş APK paketleme, Git/GitHub Pages & Cloud Run yayınlama, Linux ortamı ve NFC kart/etiket programlama.',
   },
 ];
