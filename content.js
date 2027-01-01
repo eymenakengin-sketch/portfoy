@@ -4,12 +4,12 @@ export const GITHUB_URL = 'https://github.com/eymenakengin-sketch';
 export const PROJECTS = [
   {
     id: 'stokcek',
-    tag: 'MOBİL ÜRÜN · KAPALI KAYNAK',
-    title: 'StokÇek — Tekstil Seri Fotoğraf & Stok Sistemi',
-    year: '2026',
-    desc: 'Şeffaf Ön · Yan · Arka elbise kılavuzu, izole SKU klasörleri, çevrimdışı Android 15 deposu ve tüm e-ticaret/ERP sistemlerine bağlanabilen adaptör mimarisi.',
-    note: 'Kapalı kaynak ticari ürün · Android APK & Web/PWA',
-    stack: ['Android 15', 'IndexedDB', 'REST API / CSV', 'WebView Security'],
+    tag: 'FULL-STACK ÜRÜN · KAPALI KAYNAK',
+    title: 'StokÇek — Tekstil Seri Fotoğraf, Video & Stok Sistemi',
+    year: '2026–2027',
+    desc: 'Şeffaf Ön · Yan · Arka kamera kılavuzu, LED flaş, galeriden çoklu foto/video, canlı satıcı paneli ve pasif kilitli gerçek e-ticaret REST API aktarımı.',
+    note: 'Kapalı kaynak ticari ürün · Bulut Web/API & Android 15 APK',
+    stack: ['Node.js / REST API', 'Firestore', 'Android 15', 'Kamera & Video'],
     image: './proje-stokcek.png',
     alt: 'StokÇek mobil kamera vizörü, model klasörleri ve API aktarım önizlemesi',
     liveUrl: './stokcek.html',

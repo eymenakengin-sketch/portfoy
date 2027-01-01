@@ -413,18 +413,20 @@
           <a href="./index.html#projeler" class="back-link">← Tüm projelere dön</a>
 
           <div class="case-badges">
-            <span class="case-badge is-accent">Android 15 APK · Web/PWA</span>
-            <span class="case-badge">Tekstil &amp; E-Ticaret Otomasyonu</span>
+            <span class="case-badge is-accent">Full-Stack · Web/API &amp; Android 15 APK</span>
+            <span class="case-badge">Canlı E-Ticaret REST API Doğrulandı</span>
             <span class="case-badge is-closed">Kapalı Kaynak Ürün</span>
           </div>
 
           <h1 class="case-title">
-            StokÇek — <span class="serif-word">seri çekim,</span> sıfır galeri karmaşası.
+            StokÇek — <span class="serif-word">seri çekim,</span> canlı mağaza aktarımı.
           </h1>
           <p class="case-lead">
-            Tekstil ve çocuk giyim depolarında onlarca modeli şeffaf <strong>Ön · Yan (Kol) · Arka</strong> kamera
-            kılavuzuyla izole SKU klasörlerine çeken, yaş/beden stoklarını seri kuyrukta işleyen ve bağlanan tüm
-            e-ticaret/ERP sistemlerine aktaran mobil ürün.
+            Tekstil ve çocuk giyim depolarında modelleri şeffaf <strong>Ön · Yan (Kol) · Arka</strong> kamera
+            kılavuzu, <strong>donanım LED flaş</strong>, <strong>galeriden çoklu foto</strong> ve <strong>ürün
+            videosuyla</strong> izole SKU klasörlerine toplayan; canlı satıcı paneli ve <strong>pasif kilitli
+            (<code>status: 0</code>)</strong> gerçek REST API köprüsüyle bağlanan tüm e-ticaret/ERP sistemlerine
+            aktaran uçtan uca ürün.
           </p>
 
           <div class="case-actions">
@@ -434,20 +436,20 @@
 
           <div class="case-metrics">
             <div class="metric-box">
-              <span class="metric-val">3 Açı</span>
-              <span class="metric-label">Şeffaf Ön · Yan · Arka Kılavuz</span>
+              <span class="metric-val">3 Açı + Video</span>
+              <span class="metric-label">Ön · Yan · Arka + 15sn Klip</span>
             </div>
             <div class="metric-box">
-              <span class="metric-val">%100</span>
-              <span class="metric-label">Çevrimdışı Depo Çalışması</span>
+              <span class="metric-val">Canlı API</span>
+              <span class="metric-label">Pasif Kilitli (status: 0) Aktarım</span>
             </div>
             <div class="metric-box">
-              <span class="metric-val">Çoklu API</span>
+              <span class="metric-val">Çoklu ERP</span>
               <span class="metric-label">Tüm E-Ticaret &amp; CSV/XML</span>
             </div>
             <div class="metric-box">
-              <span class="metric-val">API 35</span>
-              <span class="metric-label">Android 15 Sertleştirilmiş APK</span>
+              <span class="metric-val">Web + APK</span>
+              <span class="metric-label">Bulut Panel &amp; Android 15</span>
             </div>
           </div>
         </div>
@@ -638,6 +640,26 @@
                 Görsel dışa aktarımlarında <code>FF D8 FF</code> JPEG başlık doğrulaması, CSV çıktılarında Excel
                 Formül Enjeksiyonu koruması uygulanır. Canlı mağaza güvenliği için varsayılan mod Sandbox/Taslak
                 olarak çalışır.
+              </p>
+            </article>
+
+            <article class="arch-card">
+              <span class="arch-num">05 / CANLI E-TİCARET API KÖPRÜSÜ</span>
+              <h3>İmzalı Medya Aktarımı &amp; Pasif Kilit</h3>
+              <p>
+                Gerçek e-ticaret sistemlerine gönderimde ürünler sunucu tarafında <code>status: 0</code> (Pasif)
+                kilidiyle aktarılır; müşteriler onay öncesi ürünü görmez. 3 açılı görseller geçici imzalı HTTPS
+                uçlarından hedef mağaza CDN'ine çekilir, yaş/barkod varyantları otomatik oluşturulur.
+              </p>
+            </article>
+
+            <article class="arch-card">
+              <span class="arch-num">06 / FLAŞ, GALERİ &amp; VİDEO AKIŞI</span>
+              <h3>LED Torch, Çoklu Galeri &amp; HTTP Range Video</h3>
+              <p>
+                Düşük ışıklı depolar için donanım LED flaş + ekran dolgu ışığı, galeriden tek dokunuşta 3 açı
+                seçimi ve 15 saniyeye kadar ürün videosu kaydı desteklenir. Videolar HTTP <code>206 Range</code>
+                akışıyla canlı satıcı paneli ve vitrin kartlarında akıcı biçimde oynatılır.
               </p>
             </article>
           </div>
