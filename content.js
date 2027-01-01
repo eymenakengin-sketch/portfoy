@@ -51,40 +51,40 @@ export const PROJECTS = [
 export const PROCESS_STEPS = [
   {
     tag: '01 / WEB ARAYÜZLERİ',
-    title: 'Modern ve duyarlı ön yüzler',
-    body: 'HTML, CSS ve JavaScript ile her ekran boyutunda tutarlı çalışan, hızlı yüklenen ve okunaklı web arayüzleri geliştiriyorum.',
+    title: 'Hızlı, duyarlı ve temiz ön yüzler',
+    body: 'HTML5, CSS3 ve modern JavaScript ile her ekranda tutarlı çalışan, yüksek performanslı web arayüzleri ve ürün vitrinleri geliştiriyorum.',
   },
   {
-    tag: '02 / İŞLETME ÇÖZÜMLERİ',
-    title: 'Yerel işletmeler için web siteleri',
-    body: 'Hizmet paketleri, konum yönlendirmesi, WhatsApp bağlantısı ve müşteri yorumlarını sade bir tek sayfa akışında bir araya getiriyorum.',
+    tag: '02 / E-TİCARET & API ENTEGRASYONLARI',
+    title: 'Gerçek mağaza ve stok otomasyonu',
+    body: 'StokÇek başta olmak üzere QukaSoft REST API v2 ve platform bağımsız e-ticaret/ERP bağlantıları, pasif kilitli ürün aktarımı ve canlı satıcı panelleri kuruyorum.',
   },
   {
     tag: '03 / MOBİL & NFC ÇÖZÜMLER',
     title: 'Saha uygulamaları ve NFC kartvizitler',
-    body: 'Tekstil stok otomasyonu için çevrimdışı Android uygulamaları ve tek dokunuşla açılan NFC dijital kartvizit sistemleri hazırlıyorum.',
+    body: 'Tekstil depoları için Android 15 APK paketleri, LED flaş/galeri/video destekli kamera akışları ve tek dokunuşla açılan NFC dijital kartvizitler hazırlıyorum.',
   },
   {
-    tag: '04 / DİNAMİK YAPI',
-    title: 'Etkileşimli JavaScript ve API akışları',
-    body: 'Canlı kamera vizörü, IndexedDB yerel depolama, e-ticaret API/CSV aktarımı ve kaydırmaya duyarlı arayüz hareketleri geliştiriyorum.',
+    tag: '04 / BULUT & MEDYA AKIŞLARI',
+    title: 'Node.js, Firestore ve video streaming',
+    body: 'İmzalı HTTPS fotoğraf/video köprüleri, HTTP Range destekli ürün videosu akışı ve Firestore güvenlik kurallarıyla uçtan uca bulut servisleri yayına alıyorum.',
   },
 ];
 
 export const SKILLS = [
   {
     num: '01',
-    group: 'Web Temelleri ve Arayüz',
-    items: 'Semantik HTML5, CSS3 (Flexbox, Grid, mobil uyumlu düzenler), Bootstrap 5 bileşenleri ve modern tarayıcı geliştirici araçları.',
+    group: 'Web Arayüzleri ve Ön Yüz',
+    items: 'Semantik HTML5, modern CSS3 (Flexbox, Grid, Responsive), Vanilla JavaScript / TypeScript ve yüksek dönüşümlü işletme arayüzleri.',
   },
   {
     num: '02',
-    group: 'JavaScript, Kamera ve Depolama',
-    items: 'DOM manipülasyonu, getUserMedia canlı kamera akışı, IndexedDB çevrimdışı veri yönetimi, REST API / CSV entegrasyonları ve kaydırmaya duyarlı arayüz hareketleri.',
+    group: 'E-Ticaret API, Kamera & Video',
+    items: 'Node.js / Express REST API, QukaSoft v2 ve çoklu e-ticaret/ERP entegrasyonları, getUserMedia LED flaşlı kamera, MediaRecorder ürün videosu ve HTTP Range streaming.',
   },
   {
     num: '03',
-    group: 'Mobil Paketleme, Bulut ve Araçlar',
-    items: 'Android 15 (API 35) sertleştirilmiş APK paketleme, Git/GitHub Pages & Cloud Run yayınlama, Linux ortamı ve NFC kart/etiket programlama.',
+    group: 'Bulut, Veritabanı & Android Paketleme',
+    items: 'Firestore güvenlik kuralları, Cloud Run & GitHub/Cloudflare Pages yayınlama, sertleştirilmiş Android 15 (API 35) APK paketleme ve NFC sistemleri.',
   },
 ];

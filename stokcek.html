@@ -9,11 +9,49 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230e1015'/%3E%3Crect x='3' y='3' width='18' height='18' fill='none' stroke='%23d6ff3f' stroke-width='2'/%3E%3Cline x1='3' y1='15' x2='21' y2='15' stroke='%23d6ff3f' stroke-width='2'/%3E%3Cline x1='12' y1='3' x2='12' y2='21' stroke='%23d6ff3f' stroke-width='2'/%3E%3C/svg%3E"
     />
-    <title>StokÇek — Tekstil Seri Fotoğraf & Çoklu E-Ticaret Stok Sistemi | Eymen Akengin</title>
+    <title>StokÇek — Tekstil Seri Fotoğraf, Video &amp; QukaSoft / E-Ticaret API Sistemi | Eymen Akengin</title>
     <meta
       name="description"
-      content="StokÇek: Tekstil ve çocuk giyim mağazaları için şeffaf kılavuzlu seri fotoğraf çekimi, izole model klasörleri ve platform bağımsız e-ticaret API/CSV aktarım ürünü."
+      content="Eymen Akengin tarafından geliştirilen StokÇek: şeffaf 3 açı kamera kılavuzu, LED flaş, galeriden çoklu fotoğraf, 15 sn ürün videosu ve pasif kilitli QukaSoft &amp; çoklu e-ticaret REST API entegrasyonu."
     />
+    <meta name="author" content="Eymen Akengin" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://eymenakengin-sketch.github.io/portfoy/stokcek.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="StokÇek — Tekstil Seri Fotoğraf, Video &amp; E-Ticaret API Sistemi | Eymen Akengin" />
+    <meta
+      property="og:description"
+      content="3 açılı şeffaf kamera kılavuzu, LED flaş, çoklu galeri, ürün videosu ve QukaSoft dahil tüm e-ticaret/ERP sistemlerine pasif kilitli REST API aktarımı."
+    />
+    <meta property="og:url" content="https://eymenakengin-sketch.github.io/portfoy/stokcek.html" />
+    <meta property="og:image" content="https://eymenakengin-sketch.github.io/portfoy/proje-stokcek.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "StokÇek",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android 15",
+        "url": "https://eymenakengin-sketch.github.io/portfoy/stokcek.html",
+        "image": "https://eymenakengin-sketch.github.io/portfoy/proje-stokcek.png",
+        "description": "Tekstil ve çocuk giyim depoları için şeffaf Ön · Yan · Arka kamera kılavuzu, donanım LED flaş, galeriden çoklu fotoğraf, ürün videosu ve pasif kilitli QukaSoft & çoklu e-ticaret REST API entegrasyon sistemi.",
+        "author": {
+          "@type": "Person",
+          "name": "Eymen Akengin",
+          "url": "https://eymenakengin-sketch.github.io/portfoy/"
+        },
+        "featureList": [
+          "Şeffaf Ön · Yan · Arka kamera kılavuzu ve yaş/beden seri çekim kuyruğu",
+          "Donanım LED torch flaş ve ekran dolgu ışığı",
+          "Galeriden tek seferde çoklu fotoğraf ve 15 sn ürün videosu (HTTP Range streaming)",
+          "QukaSoft REST API v2 ve platform bağımsız e-ticaret/ERP pasif kilitli (status: 0) ürün aktarımı",
+          "İmzalı HTTPS fotoğraf/video medya köprüsü ve otomatik varyant/barkod üretimi",
+          "Canlı satıcı paneli, vitrin önizlemesi ve sertleştirilmiş Android 15 APK"
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -569,15 +607,20 @@
           </h2>
 
           <div class="platform-banner">
-            <p class="eyebrow">ADAPTÖR KATMANI</p>
-            <h3>Standart Ürün → Varyant → Görsel Veri Paketi</h3>
+            <p class="eyebrow">ADAPTÖR KATMANI &amp; KULLANILAN TEKNOLOJİLER</p>
+            <h3>Standart Ürün → Varyant → Fotoğraf &amp; Video Veri Paketi</h3>
             <p>
-              StokÇek'in çekirdek veri modeli hedef platformdan tamamen bağımsızdır. Ekrandaki
-              <strong>Qukasoft</strong> entegrasyonu yalnızca örnek olarak gösterilmiştir; mağazanız hangi altyapıyı
-              kullanıyorsa ilgili REST API adaptörü veya evrensel CSV/XML şablonuyla doğrudan entegre edilir.
+              StokÇek, <strong>Node.js / Express REST API</strong>, <strong>Firestore</strong>, canlı kamera
+              (<code>getUserMedia</code> + donanım LED flaş), <strong>galeriden çoklu fotoğraf</strong>,
+              <strong>15 sn ürün videosu</strong> (<code>MediaRecorder</code> + HTTP <code>206 Range</code> akışı)
+              ve <strong>Android 15 (API 35)</strong> mimarisi üzerine kuruludur. <strong>QukaSoft REST API v2</strong>
+              üzerinde <code>status: 0</code> (Pasif Kilit) ile 3 açılı görsel, barkodlu yaş varyantı ve
+              <code>videoText</code> aktarımı canlı olarak doğrulanmıştır; ancak sistem <strong>sadece QukaSoft ile
+              sınırlı değildir</strong> — REST API, Webhook veya XML/CSV destekleyen tüm e-ticaret ve ERP
+              altyapılarına bağlanır.
             </p>
             <div class="platform-chips">
-              <span class="platform-chip is-demo">Qukasoft (Gösterimlik Örnek ✓)</span>
+              <span class="platform-chip is-demo">QukaSoft API v2 (Canlı Doğrulandı ✓)</span>
               <span class="platform-chip">ikas</span>
               <span class="platform-chip">Ticimax</span>
               <span class="platform-chip">IdeaSoft</span>

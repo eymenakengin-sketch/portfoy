@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eymenakengin-sketch.github.io/portfoy/sitemap.xml
