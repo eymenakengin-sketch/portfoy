@@ -16,7 +16,7 @@ function renderProjects() {
     visualWrap.className = 'project-visual';
 
     const img = document.createElement('img');
-    img.className = project.id === 'sirnak-haber' ? 'project-photo is-logo' : 'project-photo';
+    img.className = 'project-photo';
     img.src = project.image;
     img.alt = project.alt;
     img.loading = 'lazy';
@@ -135,7 +135,6 @@ function setupHero() {
   const copy = stage.querySelector('[data-hero-copy]');
   const showcase = stage.querySelector('[data-hero-showcase]');
   const slide1 = stage.querySelector('[data-slide="1"]');
-  const slide2 = stage.querySelector('[data-slide="2"]');
   const caption = document.getElementById('showcase-caption');
   const hud = stage.querySelector('[data-hero-hud]');
   const hudProgress = document.getElementById('hud-progress');
@@ -168,11 +167,6 @@ function setupHero() {
         const w1 = easeOutCubic(range(p, 0.14, 0.44));
         slide1.style.clipPath = `inset(${((1 - w1) * 100).toFixed(2)}% 0% 0% 0%)`;
         slide1.style.transform = `scale(${lerp(1.16, 1, w1).toFixed(4)})`;
-      }
-      if (slide2) {
-        const w2 = easeOutCubic(range(p, 0.46, 0.76));
-        slide2.style.clipPath = `inset(${((1 - w2) * 100).toFixed(2)}% 0% 0% 0%)`;
-        slide2.style.transform = `scale(${lerp(1.16, 1, w2).toFixed(4)})`;
       }
       if (frame) {
         frame.style.transform = `translate3d(0, ${-exit * 82}vh, 0)`;
@@ -251,7 +245,7 @@ function setupReel(cards) {
     });
 
     if (barFill) barFill.style.transform = `scaleX(${k})`;
-    if (indexEl) indexEl.textContent = `0${nearest + 1}`;
+    if (indexEl) indexEl.textContent = String(nearest + 1).padStart(2, '0');
   });
 }
 
